@@ -1,0 +1,179 @@
+table,column,type,description,when_it_is_known
+locations,location_id,TEXT,,master data
+locations,name,TEXT,,master data
+locations,location_type,TEXT,"one of: main_campus,satellite_clinic,collection_centre,virtual",master data
+locations,lat,"NUMERIC(9,6)",,master data
+locations,lon,"NUMERIC(9,6)",,master data
+locations,parking_score,SMALLINT,1 (hard) to 5 (easy),master data
+locations,metro_distance_km,"NUMERIC(5,2)",,master data
+locations,opened_on,DATE,,master data
+patients,patient_id,TEXT,"hashed UHID, never the raw ID",at registration (update when changed)
+patients,registered_at,TIMESTAMP,,at registration (update when changed)
+patients,birth_year,SMALLINT,,at registration (update when changed)
+patients,gender,TEXT,M / F / O,at registration (update when changed)
+patients,preferred_language,TEXT,"hindi, english, punjabi, bengali, other",at registration (update when changed)
+patients,occupation_type,TEXT,"salaried, self_employed, student, homemaker, retired, other",at registration (update when changed)
+patients,home_pincode,TEXT,,at registration (update when changed)
+patients,distance_km,"NUMERIC(6,1)",road distance to main campus,at registration (update when changed)
+patients,typical_travel_min,SMALLINT,from maps API at normal traffic,at registration (update when changed)
+patients,has_own_vehicle,BOOLEAN,,at registration (update when changed)
+patients,is_out_of_town,BOOLEAN,different city or state (medical travellers),at registration (update when changed)
+patients,payer_type,TEXT,"self_pay, private_insurance, corporate, cghs_echs, pmjay",at registration (update when changed)
+patients,whatsapp_opt_in,BOOLEAN,,at registration (update when changed)
+patients,app_user,BOOLEAN,,at registration (update when changed)
+patients,preferred_channel,TEXT,"whatsapp, sms, call, app",at registration (update when changed)
+patients,has_diabetes,BOOLEAN,,at registration (update when changed)
+patients,has_hypertension,BOOLEAN,,at registration (update when changed)
+patients,has_cardiac,BOOLEAN,,at registration (update when changed)
+patients,has_ckd,BOOLEAN,,at registration (update when changed)
+patients,has_cancer,BOOLEAN,,at registration (update when changed)
+patients,has_mental_health,BOOLEAN,,at registration (update when changed)
+patients,is_pregnant,BOOLEAN,refreshed per episode,at registration (update when changed)
+patients,chronic_count,SMALLINT,,at registration (update when changed)
+patients,usually_booked_by,TEXT,"self, family, corporate_desk",at registration (update when changed)
+doctors,doctor_id,TEXT,,master data
+doctors,specialty,TEXT,,master data
+doctors,gender,TEXT,,master data
+doctors,years_experience,SMALLINT,,master data
+doctors,seniority_level,TEXT,"consultant, senior_consultant, director",master data
+doctors,is_visiting_consultant,BOOLEAN,"comes on fixed days, higher hospital-side cancels",master data
+doctors,teleconsult_enabled,BOOLEAN,,master data
+doctors,consult_fee_inr,INTEGER,,master data
+doctors,daily_capacity,SMALLINT,,master data
+doctors,home_location_id,TEXT,,master data
+doctor_rating_history,doctor_id,TEXT,,monthly
+doctor_rating_history,as_of_date,DATE,,monthly
+doctor_rating_history,rating,"NUMERIC(3,2)",1.00 to 5.00,monthly
+doctor_rating_history,rating_count,INTEGER,,monthly
+services,service_id,TEXT,,master data
+services,service_name,TEXT,,master data
+services,department,TEXT,,master data
+services,visit_category,TEXT,,master data
+services,needs_doctor,BOOLEAN,,master data
+services,prep_required,TEXT,"none, fasting, bowel_prep, full_bladder, stop_medicine",master data
+services,default_criticality,TEXT,"routine, important, urgent, life_critical",master data
+services,typical_duration_min,SMALLINT,,master data
+services,base_price_inr,INTEGER,,master data
+doctor_availability_snapshots,doctor_id,TEXT,,every booking / hourly
+doctor_availability_snapshots,snapshot_ts,TIMESTAMP,,every booking / hourly
+doctor_availability_snapshots,next_free_slot_days,"NUMERIC(5,1)",wait for the next open slot,every booking / hourly
+doctor_availability_snapshots,utilisation_next_7d,"NUMERIC(4,3)",booked / capacity,every booking / hourly
+appointments,appointment_id,TEXT,,at booking
+appointments,patient_id,TEXT,,at booking
+appointments,doctor_id,TEXT,NULL for many diagnostics,at booking
+appointments,service_id,TEXT,,at booking
+appointments,location_id,TEXT,,at booking
+appointments,booked_at,TIMESTAMP,,at booking
+appointments,scheduled_start,TIMESTAMP,,at booking
+appointments,slot_minutes,SMALLINT,,at booking
+appointments,booking_channel,TEXT,"desk_after_visit, call_centre, website, app, whatsapp_bot, aggregator, referral_desk, walk_in",at booking
+appointments,booked_by,TEXT,"self, family, corporate_desk, hospital_staff",at booking
+appointments,visit_type,TEXT,"new, follow_up, review_reports, session, procedure, checkup",at booking
+appointments,referral_source,TEXT,"self, internal_doctor, external_doctor, corporate, health_camp",at booking
+appointments,reason_group,TEXT,ICD-10 chapter or complaint group,at booking
+appointments,severity_score,SMALLINT,"1 (mild) to 5 (severe), triage at booking",at booking
+appointments,criticality,TEXT,"routine, important, urgent, life_critical",at booking
+appointments,disease_stage,SMALLINT,"0 = not applicable, else 1 to 5 (CKD, cancer etc.)",at booking
+appointments,is_free_followup,BOOLEAN,,at booking
+appointments,parent_appointment_id,TEXT,previous slot if this came from a reschedule / rebook,at booking
+appointments,reschedule_seq,SMALLINT,"0 = original, 1 = first reschedule ...",at booking
+appointments,rebook_after_noshow,BOOLEAN,,at booking
+appointments,payment_mode,TEXT,"prepaid_online, pay_at_visit, insurance_cashless, govt_scheme, corporate_credit",at booking
+appointments,fee_inr,INTEGER,,at booking
+appointments,amount_prepaid_inr,INTEGER,,at booking
+appointments,noshow_fee_policy,TEXT,"none, forfeit_prepaid, fixed_fee",at booking
+appointments,noshow_fee_inr,INTEGER,,at booking
+appointments,free_cancel_window_hours,SMALLINT,,at booking
+appointments,next_free_slot_days_at_booking,"NUMERIC(5,1)",copied from availability at booking time,at booking
+appointments,is_overbooked_slot,BOOLEAN,,at booking
+appointments,created_by_user,TEXT,,at booking
+appointment_events,event_id,BIGSERIAL,,as it happens
+appointment_events,appointment_id,TEXT,,as it happens
+appointment_events,event_ts,TIMESTAMP,,as it happens
+appointment_events,event_type,TEXT,"booked, payment_received, reminder_sent, reminder_delivered,",as it happens
+appointment_events,channel,TEXT,"whatsapp, sms, ai_voice_call, human_call, app, desk, email",as it happens
+appointment_events,actor,TEXT,"patient, family, hospital, system, ai_agent",as it happens
+appointment_events,payload,JSONB,"reply text, detected intent, confidence, call length, amount ...",as it happens
+communications,comm_id,BIGSERIAL,,as it happens
+communications,appointment_id,TEXT,,as it happens
+communications,purpose,TEXT,"booking_confirmation, reminder_48h, ai_call_24h, sms_3h, recovery_call",as it happens
+communications,channel,TEXT,"whatsapp, sms, ai_voice_call, human_call",as it happens
+communications,message_variant,TEXT,for A/B testing message wording,as it happens
+communications,language,TEXT,,as it happens
+communications,sent_at,TIMESTAMP,,as it happens
+communications,delivered,BOOLEAN,,as it happens
+communications,read_at,TIMESTAMP,,as it happens
+communications,call_connected,BOOLEAN,,as it happens
+communications,call_duration_sec,SMALLINT,,as it happens
+communications,response,TEXT,"confirmed, cancel, reschedule, unsure, query, no_response",as it happens
+communications,response_at,TIMESTAMP,,as it happens
+communications,ai_detected_intent,TEXT,,as it happens
+communications,ai_intent_confidence,"NUMERIC(4,3)",,as it happens
+payments,payment_id,BIGSERIAL,,as it happens
+payments,appointment_id,TEXT,,as it happens
+payments,payment_ts,TIMESTAMP,,as it happens
+payments,payment_type,TEXT,"prepay, pay_at_visit, noshow_fee, refund",as it happens
+payments,amount_inr,INTEGER,,as it happens
+payments,method,TEXT,"upi, card, cash, insurer, scheme",as it happens
+appointment_outcomes,appointment_id,TEXT,,after the slot (feeds self-learning)
+appointment_outcomes,final_status,TEXT,"attended_on_time, attended_late, no_show,",after the slot (feeds self-learning)
+appointment_outcomes,resolved_at,TIMESTAMP,when the outcome became known,after the slot (feeds self-learning)
+appointment_outcomes,cancel_ts,TIMESTAMP,,after the slot (feeds self-learning)
+appointment_outcomes,cancel_hours_before,"NUMERIC(7,1)",,after the slot (feeds self-learning)
+appointment_outcomes,cancel_reason,TEXT,,after the slot (feeds self-learning)
+appointment_outcomes,cancel_initiated_by,TEXT,"patient, family, hospital",after the slot (feeds self-learning)
+appointment_outcomes,reschedule_request_ts,TIMESTAMP,,after the slot (feeds self-learning)
+appointment_outcomes,reschedule_hours_before,"NUMERIC(7,1)",,after the slot (feeds self-learning)
+appointment_outcomes,new_appointment_id,TEXT,,after the slot (feeds self-learning)
+appointment_outcomes,times_rescheduled_total,SMALLINT,across the whole chain,after the slot (feeds self-learning)
+appointment_outcomes,check_in_ts,TIMESTAMP,,after the slot (feeds self-learning)
+appointment_outcomes,late_minutes,SMALLINT,negative = came early,after the slot (feeds self-learning)
+appointment_outcomes,wait_minutes,SMALLINT,check-in to doctor,after the slot (feeds self-learning)
+appointment_outcomes,consult_duration_min,SMALLINT,,after the slot (feeds self-learning)
+appointment_outcomes,left_without_seen,BOOLEAN,,after the slot (feeds self-learning)
+appointment_outcomes,noshow_fee_charged_inr,INTEGER,,after the slot (feeds self-learning)
+appointment_outcomes,patient_feedback_score,SMALLINT,"1 to 5, optional",after the slot (feeds self-learning)
+context_daily,date,DATE,,daily (calendar known in advance)
+context_daily,city,TEXT,,daily (calendar known in advance)
+context_daily,rain_mm,"NUMERIC(6,1)",,daily (calendar known in advance)
+context_daily,max_temp_c,"NUMERIC(4,1)",,daily (calendar known in advance)
+context_daily,min_temp_c,"NUMERIC(4,1)",,daily (calendar known in advance)
+context_daily,aqi,SMALLINT,,daily (calendar known in advance)
+context_daily,humidity_pct,SMALLINT,,daily (calendar known in advance)
+context_daily,pressure_hpa,"NUMERIC(6,1)",,daily (calendar known in advance)
+context_daily,is_public_holiday,BOOLEAN,,daily (calendar known in advance)
+context_daily,festival_name,TEXT,,daily (calendar known in advance)
+context_daily,days_to_nearest_festival,SMALLINT,,daily (calendar known in advance)
+context_daily,is_long_weekend,BOOLEAN,,daily (calendar known in advance)
+context_daily,is_wedding_season,BOOLEAN,,daily (calendar known in advance)
+context_daily,school_exam_season,BOOLEAN,,daily (calendar known in advance)
+context_daily,local_disruption,TEXT,"strike, bandh, waterlogging_alert, election, marathon ...",daily (calendar known in advance)
+weather_forecasts,issued_on,DATE,,"daily, 0 to 5 days ahead"
+weather_forecasts,target_date,DATE,,"daily, 0 to 5 days ahead"
+weather_forecasts,city,TEXT,,"daily, 0 to 5 days ahead"
+weather_forecasts,rain_mm_fc,"NUMERIC(6,1)",,"daily, 0 to 5 days ahead"
+weather_forecasts,max_temp_c_fc,"NUMERIC(4,1)",,"daily, 0 to 5 days ahead"
+weather_forecasts,aqi_fc,SMALLINT,,"daily, 0 to 5 days ahead"
+prediction_log,prediction_id,BIGSERIAL,,every score
+prediction_log,appointment_id,TEXT,,every score
+prediction_log,scored_at,TIMESTAMP,,every score
+prediction_log,hours_to_appointment,"NUMERIC(7,1)",,every score
+prediction_log,model_version,TEXT,,every score
+prediction_log,p_attended_on_time,"NUMERIC(5,4)",,every score
+prediction_log,p_attended_late,"NUMERIC(5,4)",,every score
+prediction_log,p_no_show,"NUMERIC(5,4)",,every score
+prediction_log,p_late_cancel,"NUMERIC(5,4)",,every score
+prediction_log,p_cancelled,"NUMERIC(5,4)",,every score
+prediction_log,p_rescheduled,"NUMERIC(5,4)",,every score
+prediction_log,p_slot_wasted,"NUMERIC(5,4)",no_show + late_cancel,every score
+prediction_log,expected_late_minutes,"NUMERIC(5,1)",,every score
+prediction_log,risk_tier,TEXT,,every score
+prediction_log,top_reasons,JSONB,,every score
+prediction_log,action_taken,TEXT,"none, extra_whatsapp, ai_call, human_call, overbook, offer_teleconsult",every score
+prediction_log,action_ts,TIMESTAMP,,every score
+model_registry,model_version,TEXT,,every retrain
+model_registry,trained_at,TIMESTAMP,,every retrain
+model_registry,train_from,DATE,,every retrain
+model_registry,train_to,DATE,,every retrain
+model_registry,metrics,JSONB,,every retrain
+model_registry,status,TEXT,"challenger, champion, retired",every retrain

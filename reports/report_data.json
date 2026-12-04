@@ -1,0 +1,2018 @@
+{
+ "fairness": {
+  "gender": [
+   {
+    "group": "F",
+    "n": 97689,
+    "auc": 0.783960544059888,
+    "actual_attend": 0.7827595737493475,
+    "predicted_attend": 0.7793738527233796,
+    "ece": 0.007302344167731601
+   },
+   {
+    "group": "M",
+    "n": 87925,
+    "auc": 0.7858507952892515,
+    "actual_attend": 0.7727949957350014,
+    "predicted_attend": 0.7745946351216727,
+    "ece": 0.007734942005148189
+   }
+  ],
+  "age_band": [
+   {
+    "group": "0-17",
+    "n": 21866,
+    "auc": 0.7808605782617299,
+    "actual_attend": 0.7427055702917772,
+    "predicted_attend": 0.7407262809152866,
+    "ece": 0.012920644970701441
+   },
+   {
+    "group": "18-35",
+    "n": 40786,
+    "auc": 0.7772644652738121,
+    "actual_attend": 0.7198058157210807,
+    "predicted_attend": 0.7248423889454708,
+    "ece": 0.01108316334915448
+   },
+   {
+    "group": "36-55",
+    "n": 52109,
+    "auc": 0.782196108737456,
+    "actual_attend": 0.7855073020015736,
+    "predicted_attend": 0.7862395270865065,
+    "ece": 0.007424570583771749
+   },
+   {
+    "group": "56-70",
+    "n": 45196,
+    "auc": 0.7702934375429116,
+    "actual_attend": 0.8201168244977431,
+    "predicted_attend": 0.8133891105605313,
+    "ece": 0.008403945210806786
+   },
+   {
+    "group": "70+",
+    "n": 25657,
+    "auc": 0.7977665864375127,
+    "actual_attend": 0.8114354756986397,
+    "predicted_attend": 0.8087560236933051,
+    "ece": 0.014904030037647165
+   }
+  ],
+  "payer_type": [
+   {
+    "group": "cghs_echs",
+    "n": 14901,
+    "auc": 0.7965885295581003,
+    "actual_attend": 0.7702167639755721,
+    "predicted_attend": 0.7716479914045632,
+    "ece": 0.016234545894238513
+   },
+   {
+    "group": "corporate",
+    "n": 22456,
+    "auc": 0.7806422697922473,
+    "actual_attend": 0.7935963662272889,
+    "predicted_attend": 0.7833324126920207,
+    "ece": 0.013520363806377375
+   },
+   {
+    "group": "pmjay",
+    "n": 16110,
+    "auc": 0.8067164974567214,
+    "actual_attend": 0.7052141527001862,
+    "predicted_attend": 0.7030612458479933,
+    "ece": 0.020715611778561988
+   },
+   {
+    "group": "private_insurance",
+    "n": 35244,
+    "auc": 0.76817870674922,
+    "actual_attend": 0.7971285892634207,
+    "predicted_attend": 0.791478481395161,
+    "ece": 0.006860096618484754
+   },
+   {
+    "group": "self_pay",
+    "n": 96903,
+    "auc": 0.7829763191334368,
+    "actual_attend": 0.7808014199766777,
+    "predicted_attend": 0.7835924784943051,
+    "ece": 0.008097082903644973
+   }
+  ],
+  "is_out_of_town": [
+   {
+    "group": "0",
+    "n": 175295,
+    "auc": 0.7847865961211473,
+    "actual_attend": 0.7753330100687412,
+    "predicted_attend": 0.774169035144651,
+    "ece": 0.0072104784655822145
+   },
+   {
+    "group": "1",
+    "n": 10319,
+    "auc": 0.7799021179878985,
+    "actual_attend": 0.8240139548405854,
+    "predicted_attend": 0.8270689578530583,
+    "ece": 0.013030949447510137
+   }
+  ],
+  "preferred_language": [
+   {
+    "group": "bengali",
+    "n": 8062,
+    "auc": 0.7769357213593788,
+    "actual_attend": 0.7902505581741504,
+    "predicted_attend": 0.7861622546214001,
+    "ece": 0.011677886653785273
+   },
+   {
+    "group": "english",
+    "n": 57049,
+    "auc": 0.7846494296560476,
+    "actual_attend": 0.7854651264702274,
+    "predicted_attend": 0.7818020952591586,
+    "ece": 0.010427343137000961
+   },
+   {
+    "group": "hindi",
+    "n": 99901,
+    "auc": 0.7826410068646183,
+    "actual_attend": 0.7702525500245243,
+    "predicted_attend": 0.7728793715102876,
+    "ece": 0.008130354379987057
+   },
+   {
+    "group": "other",
+    "n": 8825,
+    "auc": 0.7900329447020875,
+    "actual_attend": 0.7763172804532578,
+    "predicted_attend": 0.7724761708885605,
+    "ece": 0.0188897736151972
+   },
+   {
+    "group": "punjabi",
+    "n": 11777,
+    "auc": 0.8042228095705628,
+    "actual_attend": 0.8010528997197928,
+    "predicted_attend": 0.7875429618093774,
+    "ece": 0.01677229957725017
+   }
+  ]
+ },
+ "targeting": {
+  "base_wasted_rate": 0.15965365334953668,
+  "top_10pct": {
+   "share_of_wasted_caught": 0.3223596574690771,
+   "wasted_rate_in_list": 0.514737161956852,
+   "random_list_catch": 0.1
+  },
+  "top_20pct": {
+   "share_of_wasted_caught": 0.5025689819219791,
+   "wasted_rate_in_list": 0.4011848701200061,
+   "random_list_catch": 0.2
+  },
+  "top_30pct": {
+   "share_of_wasted_caught": 0.629686013320647,
+   "wasted_rate_in_list": 0.3351225440550942,
+   "random_list_catch": 0.3
+  }
+ },
+ "overbooking": {
+  "sessions": 971,
+  "model_recovered_slots": 389,
+  "model_overflow_patients": 38,
+  "model30_recovered_slots": 940,
+  "model30_overflow_patients": 313,
+  "flat_rule_recovered": 960,
+  "flat_rule_overflow": 692,
+  "session_empty_mae_model": 0.7812446930945299,
+  "session_empty_mae_naive": 1.1296005862242617,
+  "median_fee_inr": 1600.0,
+  "test_months": 4
+ },
+ "calibration": [
+  {
+   "snapshot": "at_booking",
+   "bins": [
+    {
+     "pred": 0.0359,
+     "actual": 0.0335,
+     "n": 4592
+    },
+    {
+     "pred": 0.055,
+     "actual": 0.0512,
+     "n": 4591
+    },
+    {
+     "pred": 0.0715,
+     "actual": 0.0706,
+     "n": 4591
+    },
+    {
+     "pred": 0.0884,
+     "actual": 0.0788,
+     "n": 4591
+    },
+    {
+     "pred": 0.1068,
+     "actual": 0.1011,
+     "n": 4591
+    },
+    {
+     "pred": 0.1278,
+     "actual": 0.1205,
+     "n": 4591
+    },
+    {
+     "pred": 0.153,
+     "actual": 0.1422,
+     "n": 4591
+    },
+    {
+     "pred": 0.1849,
+     "actual": 0.1838,
+     "n": 4591
+    },
+    {
+     "pred": 0.23,
+     "actual": 0.2244,
+     "n": 4591
+    },
+    {
+     "pred": 0.3279,
+     "actual": 0.3398,
+     "n": 4591
+    }
+   ]
+  },
+  {
+   "snapshot": "t_minus_20h",
+   "bins": [
+    {
+     "pred": 0.0315,
+     "actual": 0.0289,
+     "n": 3292
+    },
+    {
+     "pred": 0.0485,
+     "actual": 0.0407,
+     "n": 3291
+    },
+    {
+     "pred": 0.0642,
+     "actual": 0.0583,
+     "n": 3292
+    },
+    {
+     "pred": 0.0817,
+     "actual": 0.0747,
+     "n": 3291
+    },
+    {
+     "pred": 0.1021,
+     "actual": 0.0951,
+     "n": 3292
+    },
+    {
+     "pred": 0.1276,
+     "actual": 0.127,
+     "n": 3291
+    },
+    {
+     "pred": 0.1606,
+     "actual": 0.1665,
+     "n": 3291
+    },
+    {
+     "pred": 0.2072,
+     "actual": 0.2029,
+     "n": 3292
+    },
+    {
+     "pred": 0.2878,
+     "actual": 0.2878,
+     "n": 3291
+    },
+    {
+     "pred": 0.4888,
+     "actual": 0.5146,
+     "n": 3292
+    }
+   ]
+  },
+  {
+   "snapshot": "t_minus_2h",
+   "bins": [
+    {
+     "pred": 0.0267,
+     "actual": 0.0235,
+     "n": 3794
+    },
+    {
+     "pred": 0.0408,
+     "actual": 0.0351,
+     "n": 3793
+    },
+    {
+     "pred": 0.0537,
+     "actual": 0.0535,
+     "n": 3793
+    },
+    {
+     "pred": 0.0681,
+     "actual": 0.0617,
+     "n": 3793
+    },
+    {
+     "pred": 0.0852,
+     "actual": 0.0804,
+     "n": 3793
+    },
+    {
+     "pred": 0.1066,
+     "actual": 0.1028,
+     "n": 3793
+    },
+    {
+     "pred": 0.1348,
+     "actual": 0.1294,
+     "n": 3793
+    },
+    {
+     "pred": 0.1773,
+     "actual": 0.1732,
+     "n": 3793
+    },
+    {
+     "pred": 0.2527,
+     "actual": 0.2605,
+     "n": 3793
+    },
+    {
+     "pred": 0.4683,
+     "actual": 0.4821,
+     "n": 3794
+    }
+   ]
+  }
+ ],
+ "importance_groups": {
+  "Past attendance": 0.1762,
+  "Punctuality history": 0.1295,
+  "How important the visit is": 0.1237,
+  "Time left before visit": 0.1194,
+  "Travel and distance": 0.0966,
+  "Booked far ahead": 0.0467,
+  "Slot timing": 0.0421,
+  "Weather and air": 0.0404,
+  "Type of visit": 0.0303,
+  "Money on the line": 0.0287,
+  "How the booking was made": 0.0271,
+  "Doctor and clinic": 0.0248,
+  "Reminder habits": 0.0202,
+  "Patient profile": 0.0196,
+  "WhatsApp reminder": 0.0172,
+  "Patient engagement": 0.0154,
+  "AI confirmation call": 0.0144,
+  "Festivals and holidays": 0.014,
+  "Past waiting experience": 0.0065,
+  "Easy to get another slot": 0.0061,
+  "Relationship with doctor": 0.0007,
+  "Other bookings": 0.0002
+ },
+ "importance_top": {
+  "pt_not_attend_rate_smooth": 0.1154,
+  "pt_avg_late_min": 0.1003,
+  "hours_to_appt": 0.1,
+  "typical_travel_min": 0.0546,
+  "slot_hour": 0.037,
+  "service_id": 0.0362,
+  "criticality": 0.0284,
+  "booking_channel": 0.0267,
+  "frac_wait_elapsed": 0.0263,
+  "distance_km": 0.0261,
+  "pt_noshow_rate_smooth": 0.0247,
+  "pt_late_rate_smooth": 0.0246,
+  "fc_rain_mm": 0.0222,
+  "visit_category": 0.0206,
+  "snapshot_kind": 0.0194,
+  "reason_group": 0.0186,
+  "lead_days": 0.0172,
+  "severity_score": 0.0163,
+  "payment_mode": 0.0146,
+  "patient_asked_question": 0.0142,
+  "reschedule_seq": 0.0122,
+  "age": 0.0117,
+  "unit_not_attend_rate_90d": 0.011,
+  "pt_last_status": 0.0108,
+  "ctx_days_to_festival": 0.0103
+ },
+ "outcome_mix": {
+  "attended_on_time": 0.6048,
+  "attended_late": 0.1194,
+  "no_show": 0.1164,
+  "rescheduled": 0.0965,
+  "cancelled": 0.0355,
+  "late_cancel": 0.0209,
+  "hospital_cancelled": 0.0065
+ },
+ "iterations": [
+  {
+   "name": "01_baseline_everyone_comes",
+   "what": "Predict the average mix of outcomes for every appointment (no model).",
+   "why": "Sets the floor. With about 72% attendance, saying 'everyone comes' is already ~72% accurate, which is why accuracy alone is misleading.",
+   "metrics": {
+    "n": 185614,
+    "attend_rate": 0.7780393720301271,
+    "attend_auc": 0.5,
+    "not_attend_pr_auc": 0.22196062796987295,
+    "attend_brier": 0.17273433109836644,
+    "attend_ece": 0.006342199718855079,
+    "attend_acc_at_0_5": 0.7780393720301271,
+    "attend_acc_best": 0.7780393720301271,
+    "majority_baseline_acc": 0.7780393720301271,
+    "noshow_auc": 0.5,
+    "noshow_pr_auc": 0.125432348852996,
+    "noshow_brier": 0.10970305352106967,
+    "wasted_auc": 0.5,
+    "multi_logloss": 1.1202995184743811,
+    "top1_acc": 0.6487711056278083,
+    "by_snapshot": {
+     "at_booking": {
+      "n": 45911,
+      "attend_auc": 0.5,
+      "attend_acc": 0.7255559669795909,
+      "majority_acc": 0.7255559669795909,
+      "noshow_auc": 0.5,
+      "attend_ece": 0.05882560476939125,
+      "top1_acc": 0.6035372786478186
+     },
+     "t_minus_72h": {
+      "n": 25376,
+      "attend_auc": 0.5,
+      "attend_acc": 0.7286018284993695,
+      "majority_acc": 0.7286018284993695,
+      "noshow_auc": 0.5,
+      "attend_ece": 0.05577974324961288,
+      "top1_acc": 0.6110498108448928
+     },
+     "t_minus_20h": {
+      "n": 32915,
+      "attend_auc": 0.5,
+      "attend_acc": 0.8161020811180313,
+      "majority_acc": 0.8161020811180313,
+      "noshow_auc": 0.5,
+      "attend_ece": 0.03172050936904902,
+      "top1_acc": 0.6835485341029925
+     },
+     "t_minus_2h": {
+      "n": 37932,
+      "attend_auc": 0.5,
+      "attend_acc": 0.8570336391437309,
+      "majority_acc": 0.8570336391437309,
+      "noshow_auc": 0.5,
+      "attend_ece": 0.0726520673947485,
+      "top1_acc": 0.713302752293578
+     },
+     "random_time": {
+      "n": 43480,
+      "attend_auc": 0.5,
+      "attend_acc": 0.7645814167433302,
+      "majority_acc": 0.7645814167433302,
+      "noshow_auc": 0.5,
+      "attend_ece": 0.01980015500565213,
+      "top1_acc": 0.6359245630174793
+     }
+    }
+   },
+   "verdict": "Floor to beat. Accuracy looks decent but the model cannot tell anyone apart (AUC 0.5).",
+   "extra": {},
+   "logged_at": "2026-09-30 07:55"
+  },
+  {
+   "name": "02_logistic_regression_16_features",
+   "what": "Multinomial logistic regression on 16 classic features (lead time, age, weekday, hour, visit type, past no-show rate, payer...).",
+   "why": "The standard model in most published no-show studies. Simple and explainable.",
+   "metrics": {
+    "n": 185614,
+    "attend_rate": 0.7780393720301271,
+    "attend_auc": 0.7381320784564895,
+    "not_attend_pr_auc": 0.45307188939399956,
+    "attend_brier": 0.15002767396028957,
+    "attend_ece": 0.011488896430739571,
+    "attend_acc_at_0_5": 0.7891969355759803,
+    "attend_acc_best": 0.7896333250724622,
+    "majority_baseline_acc": 0.7780393720301271,
+    "noshow_auc": 0.6911454262144027,
+    "noshow_pr_auc": 0.2511177832390092,
+    "noshow_brier": 0.103483665756188,
+    "wasted_auc": 0.6875462296433519,
+    "multi_logloss": 1.0166170440441462,
+    "top1_acc": 0.6508453026172595,
+    "by_snapshot": {
+     "at_booking": {
+      "n": 45911,
+      "attend_auc": 0.7365016847001777,
+      "attend_acc": 0.7456165189170352,
+      "majority_acc": 0.7255559669795909,
+      "noshow_auc": 0.6711808636410176,
+      "attend_ece": 0.02410821818330651,
+      "top1_acc": 0.6053015617172355
+     },
+     "t_minus_72h": {
+      "n": 25376,
+      "attend_auc": 0.7229957027180139,
+      "attend_acc": 0.7477143757881463,
+      "majority_acc": 0.7286018284993695,
+      "noshow_auc": 0.6793454432095845,
+      "attend_ece": 0.012555502360118345,
+      "top1_acc": 0.6134142496847415
+     },
+     "t_minus_20h": {
+      "n": 32915,
+      "attend_auc": 0.7070529595723715,
+      "attend_acc": 0.8183199149324016,
+      "majority_acc": 0.8161020811180313,
+      "noshow_auc": 0.7030734774389614,
+      "attend_ece": 0.012136967519380064,
+      "top1_acc": 0.6857663679173629
+     },
+     "t_minus_2h": {
+      "n": 37932,
+      "attend_auc": 0.7074312282673056,
+      "attend_acc": 0.8583254244437414,
+      "majority_acc": 0.8570336391437309,
+      "noshow_auc": 0.7113708416199145,
+      "attend_ece": 0.017137111774884823,
+      "top1_acc": 0.7153063376568597
+     },
+     "random_time": {
+      "n": 43480,
+      "attend_auc": 0.7366686183214861,
+      "attend_acc": 0.7789328426862926,
+      "majority_acc": 0.7645814167433302,
+      "noshow_auc": 0.6837120609275782,
+      "attend_ece": 0.0076676465784242575,
+      "top1_acc": 0.6381094756209752
+     }
+    }
+   },
+   "verdict": "Clear jump over the floor. Past behaviour and lead time carry most of it, matching the literature. Straight lines cannot capture interactions, so try trees next.",
+   "extra": {},
+   "logged_at": "2026-09-30 07:56"
+  },
+  {
+   "name": "03_gbm_booking_only",
+   "what": "LightGBM (gradient boosted trees) using only what is on the booking form: visit type, specialty, lead time, slot, channel, age, distance, payer, clinical severity.",
+   "why": "Trees capture interactions (for example long lead time hurts far more for a routine dermatology visit than for chemo).",
+   "metrics": {
+    "n": 185614,
+    "attend_rate": 0.7780393720301271,
+    "attend_auc": 0.7288378973261294,
+    "not_attend_pr_auc": 0.44450344543649684,
+    "attend_brier": 0.15153637655827848,
+    "attend_ece": 0.013574557456366059,
+    "attend_acc_at_0_5": 0.7886958957837232,
+    "attend_acc_best": 0.7885181074703417,
+    "majority_baseline_acc": 0.7780393720301271,
+    "noshow_auc": 0.6736416883118057,
+    "noshow_pr_auc": 0.23653085860161427,
+    "noshow_brier": 0.10463079285983434,
+    "wasted_auc": 0.67043226325296,
+    "multi_logloss": 1.0027271321800444,
+    "top1_acc": 0.6516157186419128,
+    "by_snapshot": {
+     "at_booking": {
+      "n": 45911,
+      "attend_auc": 0.7291072923620732,
+      "attend_acc": 0.7460739256387359,
+      "majority_acc": 0.7255559669795909,
+      "noshow_auc": 0.6516534360609221,
+      "attend_ece": 0.014460301547921276,
+      "top1_acc": 0.6076757204155867
+     },
+     "t_minus_72h": {
+      "n": 25376,
+      "attend_auc": 0.7160682695081068,
+      "attend_acc": 0.7448376418663304,
+      "majority_acc": 0.7286018284993695,
+      "noshow_auc": 0.6659718242972753,
+      "attend_ece": 0.01735560037548,
+      "top1_acc": 0.613532471626734
+     },
+     "t_minus_20h": {
+      "n": 32915,
+      "attend_auc": 0.6914177046493103,
+      "attend_acc": 0.8179857207959896,
+      "majority_acc": 0.8161020811180313,
+      "noshow_auc": 0.6873210570179886,
+      "attend_ece": 0.012008459323297043,
+      "top1_acc": 0.6857663679173629
+     },
+     "t_minus_2h": {
+      "n": 37932,
+      "attend_auc": 0.6886854357079641,
+      "attend_acc": 0.8572445428661816,
+      "majority_acc": 0.8570336391437309,
+      "noshow_auc": 0.6932817759321147,
+      "attend_ece": 0.013779841408249156,
+      "top1_acc": 0.715490878414004
+     },
+     "random_time": {
+      "n": 43480,
+      "attend_auc": 0.7275898675742901,
+      "attend_acc": 0.7765639374425023,
+      "majority_acc": 0.7645814167433302,
+      "noshow_auc": 0.6645272435897436,
+      "attend_ece": 0.012379208879335182,
+      "top1_acc": 0.6386614535418583
+     }
+    },
+    "best_iteration": 52,
+    "n_features": 48,
+    "train_rows": 357278,
+    "seconds": 36
+   },
+   "verdict": "Slightly below logistic regression (AUC 0.729 vs 0.738) because it has no patient history yet. Trees alone are not magic; the right information matters more.",
+   "extra": {},
+   "logged_at": "2026-09-30 07:56"
+  },
+  {
+   "name": "04_plus_patient_history",
+   "what": "Added 30 patient-history features: past no-shows, cancels, reschedules, late arrivals, days since last visit, last waiting time, visits with this doctor, other active bookings.",
+   "why": "Every study finds past behaviour is the strongest predictor.",
+   "metrics": {
+    "n": 185614,
+    "attend_rate": 0.7780393720301271,
+    "attend_auc": 0.7665664062959675,
+    "not_attend_pr_auc": 0.4990487587108919,
+    "attend_brier": 0.14342067465702907,
+    "attend_ece": 0.011766855857581297,
+    "attend_acc_at_0_5": 0.7980648011464653,
+    "attend_acc_best": 0.797719999568998,
+    "majority_baseline_acc": 0.7780393720301271,
+    "noshow_auc": 0.7226038365204348,
+    "noshow_pr_auc": 0.2900569448609496,
+    "noshow_brier": 0.1007180526021178,
+    "wasted_auc": 0.7175159919465228,
+    "multi_logloss": 0.9711043939800621,
+    "top1_acc": 0.657509670606743,
+    "by_snapshot": {
+     "at_booking": {
+      "n": 45911,
+      "attend_auc": 0.7625275577494064,
+      "attend_acc": 0.7593169392955936,
+      "majority_acc": 0.7255559669795909,
+      "noshow_auc": 0.6973933549888361,
+      "attend_ece": 0.010912070133549123,
+      "top1_acc": 0.6122497876325935
+     },
+     "t_minus_72h": {
+      "n": 25376,
+      "attend_auc": 0.7569179993397351,
+      "attend_acc": 0.7603247162673392,
+      "majority_acc": 0.7286018284993695,
+      "noshow_auc": 0.7096150433571546,
+      "attend_ece": 0.013876800465019769,
+      "top1_acc": 0.619798234552333
+     },
+     "t_minus_20h": {
+      "n": 32915,
+      "attend_auc": 0.7440262683230108,
+      "attend_acc": 0.8226340574206289,
+      "majority_acc": 0.8161020811180313,
+      "noshow_auc": 0.7410301271172882,
+      "attend_ece": 0.011306749556209828,
+      "top1_acc": 0.6926021570712441
+     },
+     "t_minus_2h": {
+      "n": 37932,
+      "attend_auc": 0.7432558811342543,
+      "attend_acc": 0.8601181060845724,
+      "majority_acc": 0.8570336391437309,
+      "noshow_auc": 0.7473260490362494,
+      "attend_ece": 0.014179140089100845,
+      "top1_acc": 0.7224507012548772
+     },
+     "random_time": {
+      "n": 43480,
+      "attend_auc": 0.7631994366237977,
+      "attend_acc": 0.7867985280588776,
+      "majority_acc": 0.7645814167433302,
+      "noshow_auc": 0.7121808084157222,
+      "attend_ece": 0.011145827799469071,
+      "top1_acc": 0.6440892364305428
+     }
+    },
+    "best_iteration": 47,
+    "n_features": 78,
+    "train_rows": 357278,
+    "seconds": 43
+   },
+   "verdict": "Biggest single jump (AUC 0.729 to 0.767, no-show PR-AUC 0.24 to 0.29). Past behaviour is king, as every study says.",
+   "extra": {},
+   "logged_at": "2026-09-30 07:57"
+  },
+  {
+   "name": "05_plus_doctor_capacity_money",
+   "what": "Added doctor rating, experience, rolling 90-day no-show rate and waiting time of the doctor, next free slot (how easy to rebook), prepaid amount, no-show fee policy, free follow-up.",
+   "why": "You asked about doctor, rating, availability, payment and fees. These matter in the literature too.",
+   "metrics": {
+    "n": 185614,
+    "attend_rate": 0.7780393720301271,
+    "attend_auc": 0.766662740369608,
+    "not_attend_pr_auc": 0.5018629173303712,
+    "attend_brier": 0.1431333821944105,
+    "attend_ece": 0.005552618929730326,
+    "attend_acc_at_0_5": 0.7993416444880236,
+    "attend_acc_best": 0.7987382417274559,
+    "majority_baseline_acc": 0.7780393720301271,
+    "noshow_auc": 0.7218702813248895,
+    "noshow_pr_auc": 0.2947655751032351,
+    "noshow_brier": 0.10043617743459393,
+    "wasted_auc": 0.7173521540723763,
+    "multi_logloss": 0.9740217626548252,
+    "top1_acc": 0.6574665704095596,
+    "by_snapshot": {
+     "at_booking": {
+      "n": 45911,
+      "attend_auc": 0.7632718945503011,
+      "attend_acc": 0.7600792838317615,
+      "majority_acc": 0.7255559669795909,
+      "noshow_auc": 0.697281717743077,
+      "attend_ece": 0.008895389829748189,
+      "top1_acc": 0.6121190999978219
+     },
+     "t_minus_72h": {
+      "n": 25376,
+      "attend_auc": 0.758353761736196,
+      "attend_acc": 0.7608764186633039,
+      "majority_acc": 0.7286018284993695,
+      "noshow_auc": 0.7085470166935979,
+      "attend_ece": 0.00788926629674465,
+      "top1_acc": 0.6210198612862547
+     },
+     "t_minus_20h": {
+      "n": 32915,
+      "attend_auc": 0.7412342477524281,
+      "attend_acc": 0.8237885462555066,
+      "majority_acc": 0.8161020811180313,
+      "noshow_auc": 0.7407855024539974,
+      "attend_ece": 0.005538065165027574,
+      "top1_acc": 0.6926021570712441
+     },
+     "t_minus_2h": {
+      "n": 37932,
+      "attend_auc": 0.7418517337405144,
+      "attend_acc": 0.8605662764947801,
+      "majority_acc": 0.8570336391437309,
+      "noshow_auc": 0.7462031580309096,
+      "attend_ece": 0.007462385636339485,
+      "top1_acc": 0.7221870716018137
+     },
+     "random_time": {
+      "n": 43480,
+      "attend_auc": 0.7638774700488047,
+      "attend_acc": 0.7887534498620056,
+      "majority_acc": 0.7645814167433302,
+      "noshow_auc": 0.7115719596495458,
+      "attend_ece": 0.006986734169283333,
+      "top1_acc": 0.6435602575896964
+     }
+    },
+    "best_iteration": 43,
+    "n_features": 99,
+    "train_rows": 357278,
+    "seconds": 53
+   },
+   "verdict": "Ranking about flat, but calibration error halved (0.012 to 0.006). Kept: prepayment, fees and ease of rebooking make probabilities more trustworthy.",
+   "extra": {},
+   "logged_at": "2026-09-30 07:58"
+  },
+  {
+   "name": "06_plus_weather_festivals",
+   "what": "Added calendar and weather: festivals within days, long weekends, wedding season, exam season, monthly climate, and 0 to 5 day weather and AQI forecasts.",
+   "why": "Weather and holidays are known to shift attendance (Boston Children's study found weather improved accuracy).",
+   "metrics": {
+    "n": 185614,
+    "attend_rate": 0.7780393720301271,
+    "attend_auc": 0.7668782363530439,
+    "not_attend_pr_auc": 0.49967362494033835,
+    "attend_brier": 0.1433003893968841,
+    "attend_ece": 0.007058683943545578,
+    "attend_acc_at_0_5": 0.7986197161852016,
+    "attend_acc_best": 0.7986412662837933,
+    "majority_baseline_acc": 0.7780393720301271,
+    "noshow_auc": 0.7220082334126655,
+    "noshow_pr_auc": 0.2924663771812587,
+    "noshow_brier": 0.10051709254762115,
+    "wasted_auc": 0.7175215109306681,
+    "multi_logloss": 0.9667518794164538,
+    "top1_acc": 0.6585656254377363,
+    "by_snapshot": {
+     "at_booking": {
+      "n": 45911,
+      "attend_auc": 0.7639899280136739,
+      "attend_acc": 0.7605584718259241,
+      "majority_acc": 0.7255559669795909,
+      "noshow_auc": 0.6978860684378349,
+      "attend_ece": 0.009857958201801499,
+      "top1_acc": 0.6135131014353858
+     },
+     "t_minus_72h": {
+      "n": 25376,
+      "attend_auc": 0.7575124764847289,
+      "attend_acc": 0.7596547919293821,
+      "majority_acc": 0.7286018284993695,
+      "noshow_auc": 0.7079388783543905,
+      "attend_ece": 0.009215236070608855,
+      "top1_acc": 0.6203893442622951
+     },
+     "t_minus_20h": {
+      "n": 32915,
+      "attend_auc": 0.7419132079555911,
+      "attend_acc": 0.8236366398298648,
+      "majority_acc": 0.8161020811180313,
+      "noshow_auc": 0.7404707046057896,
+      "attend_ece": 0.00724958768620169,
+      "top1_acc": 0.6923894880753456
+     },
+     "t_minus_2h": {
+      "n": 37932,
+      "attend_auc": 0.7428121509090941,
+      "attend_acc": 0.8609880839396815,
+      "majority_acc": 0.8570336391437309,
+      "noshow_auc": 0.7468431710934693,
+      "attend_ece": 0.006966558405750349,
+      "top1_acc": 0.7236633976589687
+     },
+     "random_time": {
+      "n": 43480,
+      "attend_auc": 0.7640440565945339,
+      "attend_acc": 0.7882934682612696,
+      "majority_acc": 0.7645814167433302,
+      "noshow_auc": 0.7115186982557672,
+      "attend_ece": 0.010595646011546703,
+      "top1_acc": 0.6460211591536339
+     }
+    },
+    "best_iteration": 42,
+    "n_features": 113,
+    "train_rows": 357278,
+    "seconds": 55
+   },
+   "verdict": "Tiny overall gain (log loss 0.974 to 0.967). Weather only matters on a few days, but on those days it matters a lot. Kept.",
+   "extra": {},
+   "logged_at": "2026-09-30 07:59"
+  },
+  {
+   "name": "07_plus_live_engagement",
+   "what": "Added live signals: WhatsApp reminder delivered / read / replied, AI call connected / confirmed / unsure / cancel intent, AI confidence, patient questions, payment made after booking.",
+   "why": "Real-time scoring: the probability should update as the patient responds (or stays silent).",
+   "metrics": {
+    "n": 185614,
+    "attend_rate": 0.7780393720301271,
+    "attend_auc": 0.7755512691539477,
+    "not_attend_pr_auc": 0.5140547149696227,
+    "attend_brier": 0.14115816867472397,
+    "attend_ece": 0.009139845434872023,
+    "attend_acc_at_0_5": 0.8017229303824065,
+    "attend_acc_best": 0.8004083743683127,
+    "majority_baseline_acc": 0.7780393720301271,
+    "noshow_auc": 0.7307044792512501,
+    "noshow_pr_auc": 0.31775822971667916,
+    "noshow_brier": 0.09900196831970683,
+    "wasted_auc": 0.726275946215932,
+    "multi_logloss": 0.9600756720088577,
+    "top1_acc": 0.6609038111349359,
+    "by_snapshot": {
+     "at_booking": {
+      "n": 45911,
+      "attend_auc": 0.7650156890831142,
+      "attend_acc": 0.7590991265709742,
+      "majority_acc": 0.7255559669795909,
+      "noshow_auc": 0.6967717574835779,
+      "attend_ece": 0.008804032374822506,
+      "top1_acc": 0.6132299448933807
+     },
+     "t_minus_72h": {
+      "n": 25376,
+      "attend_auc": 0.7651105174847487,
+      "attend_acc": 0.7620192307692307,
+      "majority_acc": 0.7286018284993695,
+      "noshow_auc": 0.7102726824695356,
+      "attend_ece": 0.011264806489762339,
+      "top1_acc": 0.6209804539722572
+     },
+     "t_minus_20h": {
+      "n": 32915,
+      "attend_auc": 0.7607915194010745,
+      "attend_acc": 0.8280115448883488,
+      "majority_acc": 0.8161020811180313,
+      "noshow_auc": 0.7590268611430603,
+      "attend_ece": 0.0091729524026529,
+      "top1_acc": 0.6994683275102537
+     },
+     "t_minus_2h": {
+      "n": 37932,
+      "attend_auc": 0.7602479500605762,
+      "attend_acc": 0.8653116102499209,
+      "majority_acc": 0.8570336391437309,
+      "noshow_auc": 0.7646116738772963,
+      "attend_ece": 0.010012051899701694,
+      "top1_acc": 0.7294632500263629
+     },
+     "random_time": {
+      "n": 43480,
+      "attend_auc": 0.7698716851901666,
+      "attend_acc": 0.7889144434222631,
+      "majority_acc": 0.7645814167433302,
+      "noshow_auc": 0.7156496312595451,
+      "attend_ece": 0.010346017919379866,
+      "top1_acc": 0.6455381784728611
+     }
+    },
+    "best_iteration": 44,
+    "n_features": 128,
+    "train_rows": 357278,
+    "seconds": 65
+   },
+   "verdict": "AUC 0.776. Clear gain close to the visit (20h before: 0.742 to 0.761). But the model stopped after only 44 trees, a warning sign. Investigated next.",
+   "extra": {},
+   "logged_at": "2026-09-30 08:00"
+  },
+  {
+   "name": "08_fix_overfitting",
+   "what": "Diagnosed early stopping after only ~45 trees: the model was memorising individual doctor IDs (top feature by gain). Removed doctor_id as a raw category (doctor effects stay via rating, experience, rolling no-show rate, waiting time), smaller trees, stronger regularisation, slower learning rate.",
+   "why": "A model that memorises IDs looks fine in training but breaks when doctors join or leave. Production models must generalise.",
+   "metrics": {
+    "n": 185614,
+    "attend_rate": 0.7780393720301271,
+    "attend_auc": 0.7827277240087583,
+    "not_attend_pr_auc": 0.5264587739504839,
+    "attend_brier": 0.13922805844381836,
+    "attend_ece": 0.0075495627791644995,
+    "attend_acc_at_0_5": 0.8043682049845378,
+    "attend_acc_best": 0.8041042162767895,
+    "majority_baseline_acc": 0.7780393720301271,
+    "noshow_auc": 0.7432349484487121,
+    "noshow_pr_auc": 0.334834850874551,
+    "noshow_brier": 0.09767096463361245,
+    "wasted_auc": 0.7373916463342326,
+    "multi_logloss": 0.9472835581472429,
+    "top1_acc": 0.6645350027476375,
+    "by_snapshot": {
+     "at_booking": {
+      "n": 45911,
+      "attend_auc": 0.7704744607458427,
+      "attend_acc": 0.763346474701052,
+      "majority_acc": 0.7255559669795909,
+      "noshow_auc": 0.7091640248289159,
+      "attend_ece": 0.008145171505150824,
+      "top1_acc": 0.6155823223192699
+     },
+     "t_minus_72h": {
+      "n": 25376,
+      "attend_auc": 0.7712993169453913,
+      "attend_acc": 0.7664722572509458,
+      "majority_acc": 0.7286018284993695,
+      "noshow_auc": 0.7221432524201623,
+      "attend_ece": 0.01160786713583782,
+      "top1_acc": 0.6259457755359394
+     },
+     "t_minus_20h": {
+      "n": 32915,
+      "attend_auc": 0.7719696265496244,
+      "attend_acc": 0.8319307306699073,
+      "majority_acc": 0.8161020811180313,
+      "noshow_auc": 0.7725966051493536,
+      "attend_ece": 0.011082428115741946,
+      "top1_acc": 0.7032963694364271
+     },
+     "t_minus_2h": {
+      "n": 37932,
+      "attend_auc": 0.7721147272812697,
+      "attend_acc": 0.867657914162185,
+      "majority_acc": 0.8570336391437309,
+      "noshow_auc": 0.7771869284906971,
+      "attend_ece": 0.007861863258893665,
+      "top1_acc": 0.7330222503427185
+     },
+     "random_time": {
+      "n": 43480,
+      "attend_auc": 0.7761484776857311,
+      "attend_acc": 0.7925942962281509,
+      "majority_acc": 0.7645814167433302,
+      "noshow_auc": 0.7275609476730167,
+      "attend_ece": 0.007314489591095988,
+      "top1_acc": 0.649655013799448
+     }
+    },
+    "best_iteration": 226,
+    "n_features": 127,
+    "train_rows": 357278,
+    "seconds": 156
+   },
+   "verdict": "Fixed. AUC 0.776 to 0.783, no-show AUC 0.731 to 0.743, and the model now trains 226 trees before it stops improving. Removing a feature made the model better.",
+   "extra": {},
+   "logged_at": "2026-09-30 08:04"
+  },
+  {
+   "name": "09_full_data_drop_time_proxies",
+   "what": "Adversarial validation (a model trying to tell train rows from test rows) flagged doctor rating_count as a hidden clock: it only ever grows, so the model can use it to guess the date. Dropped it and trained on 100% of training appointments instead of 50%.",
+   "why": "Features that secretly encode time make a model decay after launch. More data reduces noise.",
+   "metrics": {
+    "n": 185614,
+    "attend_rate": 0.7780393720301271,
+    "attend_auc": 0.7846900410750373,
+    "not_attend_pr_auc": 0.5308735721062916,
+    "attend_brier": 0.1386175726963219,
+    "attend_ece": 0.006664096525387459,
+    "attend_acc_at_0_5": 0.8054941976359542,
+    "attend_acc_best": 0.8049608326958095,
+    "majority_baseline_acc": 0.7780393720301271,
+    "noshow_auc": 0.7469210014680308,
+    "noshow_pr_auc": 0.33946019058307864,
+    "noshow_brier": 0.09728176439287385,
+    "wasted_auc": 0.7407004185170628,
+    "multi_logloss": 0.9429926607661855,
+    "top1_acc": 0.6651761181807406,
+    "by_snapshot": {
+     "at_booking": {
+      "n": 45911,
+      "attend_auc": 0.7720792287975802,
+      "attend_acc": 0.7649147263183115,
+      "majority_acc": 0.7255559669795909,
+      "noshow_auc": 0.7123734647366694,
+      "attend_ece": 0.009339530687954577,
+      "top1_acc": 0.6171941364814533
+     },
+     "t_minus_72h": {
+      "n": 25376,
+      "attend_auc": 0.7734054593840063,
+      "attend_acc": 0.7663934426229508,
+      "majority_acc": 0.7286018284993695,
+      "noshow_auc": 0.7267336414066714,
+      "attend_ece": 0.009969333234717357,
+      "top1_acc": 0.6253940731399747
+     },
+     "t_minus_20h": {
+      "n": 32915,
+      "attend_auc": 0.7746295679702105,
+      "attend_acc": 0.8329029317940149,
+      "majority_acc": 0.8161020811180313,
+      "noshow_auc": 0.7763119163202593,
+      "attend_ece": 0.010455761424772843,
+      "top1_acc": 0.703114081725657
+     },
+     "t_minus_2h": {
+      "n": 37932,
+      "attend_auc": 0.7755666600548814,
+      "attend_acc": 0.868290625329537,
+      "majority_acc": 0.8570336391437309,
+      "noshow_auc": 0.780652618623121,
+      "attend_ece": 0.006764641463252332,
+      "top1_acc": 0.7334440577876199
+     },
+     "random_time": {
+      "n": 43480,
+      "attend_auc": 0.7778897915346306,
+      "attend_acc": 0.7933532658693653,
+      "majority_acc": 0.7645814167433302,
+      "noshow_auc": 0.731529418857005,
+      "attend_ece": 0.0075558224965959625,
+      "top1_acc": 0.6507819687212512
+     }
+    },
+    "best_iteration": 263,
+    "n_features": 126,
+    "train_rows": 714707,
+    "seconds": 296
+   },
+   "verdict": "Small gain (AUC 0.785, log loss 0.943) and safer after launch. Kept.",
+   "extra": {},
+   "logged_at": "2026-09-30 08:10"
+  },
+  {
+   "name": "10_tuned_hyperparameters",
+   "what": "Optuna searched 14 settings (tree size, leaf size, regularisation, sampling) on a time-ordered validation set, then retrained on all training data with a slower learning rate.",
+   "why": "Default settings are rarely the best. Search is done on validation months only, test months stay untouched.",
+   "metrics": {
+    "n": 185614,
+    "attend_rate": 0.7780393720301271,
+    "attend_auc": 0.7849068905599055,
+    "not_attend_pr_auc": 0.5308584677691872,
+    "attend_brier": 0.13856355276245855,
+    "attend_ece": 0.006507279057113412,
+    "attend_acc_at_0_5": 0.805073970713416,
+    "attend_acc_best": 0.8049392825972179,
+    "majority_baseline_acc": 0.7780393720301271,
+    "noshow_auc": 0.747301014650732,
+    "noshow_pr_auc": 0.3401662143130609,
+    "noshow_brier": 0.09721921203748271,
+    "wasted_auc": 0.7408734573806455,
+    "multi_logloss": 0.9422621385964914,
+    "top1_acc": 0.6654508819377849,
+    "by_snapshot": {
+     "at_booking": {
+      "n": 45911,
+      "attend_auc": 0.7724621472577103,
+      "attend_acc": 0.7647404761386161,
+      "majority_acc": 0.7255559669795909,
+      "noshow_auc": 0.7131529111276383,
+      "attend_ece": 0.009310175113964907,
+      "top1_acc": 0.617259480298839
+     },
+     "t_minus_72h": {
+      "n": 25376,
+      "attend_auc": 0.7736013854552284,
+      "attend_acc": 0.7680879571248423,
+      "majority_acc": 0.7286018284993695,
+      "noshow_auc": 0.7275898933480156,
+      "attend_ece": 0.010203859954828611,
+      "top1_acc": 0.6255122950819673
+     },
+     "t_minus_20h": {
+      "n": 32915,
+      "attend_auc": 0.7750019148724525,
+      "attend_acc": 0.8320218745252924,
+      "majority_acc": 0.8161020811180313,
+      "noshow_auc": 0.776359602834,
+      "attend_ece": 0.010403271974207325,
+      "top1_acc": 0.7033875132918123
+     },
+     "t_minus_2h": {
+      "n": 37932,
+      "attend_auc": 0.7754993472438421,
+      "attend_acc": 0.867578825266266,
+      "majority_acc": 0.8570336391437309,
+      "noshow_auc": 0.7806953908896025,
+      "attend_ece": 0.005853458787838855,
+      "top1_acc": 0.7340240430243594
+     },
+     "random_time": {
+      "n": 43480,
+      "attend_auc": 0.7780155917507219,
+      "attend_acc": 0.7937442502299908,
+      "majority_acc": 0.7645814167433302,
+      "noshow_auc": 0.7318205630576321,
+      "attend_ece": 0.0063414391720345836,
+      "top1_acc": 0.6511039558417663
+     }
+    },
+    "best_iteration": 345,
+    "seconds": 351
+   },
+   "verdict": "Validation log loss improved 0.9329 to 0.9308, but on test months the gain was tiny (AUC 0.7847 to 0.7849). Kept the tuned settings (smaller, more regularised trees) as they are also more stable. Lesson: the data, not the settings, limits accuracy now.",
+   "extra": {
+    "best_params": {
+     "num_leaves": 17,
+     "min_data_in_leaf": 190,
+     "feature_fraction": 0.6018412759109154,
+     "bagging_fraction": 0.6169895840347576,
+     "lambda_l1": 0.002016668184818026,
+     "lambda_l2": 10.841789761982739,
+     "cat_l2": 12.933416341510325,
+     "cat_smooth": 175.58656506771968,
+     "min_data_per_group": 864,
+     "min_gain_to_split": 0.8371410379622478
+    },
+    "valid_logloss_default": 0.9328500295661185,
+    "valid_logloss_best": 0.9308381728551515
+   },
+   "logged_at": "2026-09-30 09:00"
+  },
+  {
+   "name": "11_probability_calibration",
+   "what": "Temperature scaling fitted on validation months (T = 1.002). It stretches or squeezes all probabilities so that '30% risk' really means about 30 in 100.",
+   "why": "For overbooking and staffing the probabilities themselves must be trustworthy, not just the ranking.",
+   "metrics": {
+    "n": 185614,
+    "attend_rate": 0.7780393720301271,
+    "attend_auc": 0.7849059854804055,
+    "not_attend_pr_auc": 0.5308504750452544,
+    "attend_brier": 0.1385672902915662,
+    "attend_ece": 0.006771792103442967,
+    "attend_acc_at_0_5": 0.8051224584352473,
+    "attend_acc_best": 0.8049769952697533,
+    "majority_baseline_acc": 0.7780393720301271,
+    "noshow_auc": 0.7473039510850852,
+    "noshow_pr_auc": 0.3401630851832352,
+    "noshow_brier": 0.09722183245276701,
+    "wasted_auc": 0.7408758891704601,
+    "multi_logloss": 0.9422916824826282,
+    "top1_acc": 0.6654508819377849,
+    "by_snapshot": {
+     "at_booking": {
+      "n": 45911,
+      "attend_auc": 0.7724613586340944,
+      "attend_acc": 0.7647404761386161,
+      "majority_acc": 0.7255559669795909,
+      "noshow_auc": 0.7131539725423984,
+      "attend_ece": 0.009746057065605534,
+      "top1_acc": 0.617259480298839
+     },
+     "t_minus_72h": {
+      "n": 25376,
+      "attend_auc": 0.7736038278557476,
+      "attend_acc": 0.7682455863808323,
+      "majority_acc": 0.7286018284993695,
+      "noshow_auc": 0.7275886318247009,
+      "attend_ece": 0.010450241133212863,
+      "top1_acc": 0.6255122950819673
+     },
+     "t_minus_20h": {
+      "n": 32915,
+      "attend_auc": 0.7750029727110965,
+      "attend_acc": 0.8319914932401641,
+      "majority_acc": 0.8161020811180313,
+      "noshow_auc": 0.7763588876140352,
+      "attend_ece": 0.010411785551119171,
+      "top1_acc": 0.7033875132918123
+     },
+     "t_minus_2h": {
+      "n": 37932,
+      "attend_auc": 0.7755008901008913,
+      "attend_acc": 0.8675524623009596,
+      "majority_acc": 0.8570336391437309,
+      "noshow_auc": 0.7806963191691755,
+      "attend_ece": 0.006037169814423883,
+      "top1_acc": 0.7340240430243594
+     },
+     "random_time": {
+      "n": 43480,
+      "attend_auc": 0.7780148570736984,
+      "attend_acc": 0.7938592456301748,
+      "majority_acc": 0.7645814167433302,
+      "noshow_auc": 0.7318280483883932,
+      "attend_ece": 0.006484926365919294,
+      "top1_acc": 0.6511039558417663
+     }
+    },
+    "temperature": 1.001763600843816
+   },
+   "verdict": "Temperature came out at 1.00: the model was already well calibrated (calibration error 0.7%). Kept the step anyway because it re-checks calibration on every retrain.",
+   "extra": {
+    "ece_before": 0.006507279057113412,
+    "ece_after": 0.006771792103442967,
+    "logloss_before": 0.9422621385964914,
+    "logloss_after": 0.9422916824826282
+   },
+   "logged_at": "2026-09-30 09:00"
+  },
+  {
+   "name": "12_late_arrival_minutes",
+   "what": "Two extra models predict HOW LATE a patient will be if they come: a middle estimate and a 'bad case' (90th percentile).",
+   "why": "You asked for late arrival and by how many minutes. Useful for sequencing the doctor's list and 'leave by' reminders.",
+   "metrics": {
+    "n": 144415,
+    "mae_model": 9.952099728369335,
+    "mae_naive_median": 11.220468787868295,
+    "p90_coverage": 0.901741508846034,
+    "late15_auc": 0.7494846781176532
+   },
+   "verdict": "Kept. Middle estimate beats a flat guess; the 90th percentile band covers about 9 in 10 patients.",
+   "extra": {},
+   "logged_at": "2026-09-30 09:01"
+  },
+  {
+   "name": "13_catboost_and_blend",
+   "what": "Trained CatBoost (a different boosting library with strong handling of categories) and tested a weighted blend with LightGBM, weight chosen on validation months.",
+   "why": "Two different algorithms often make different mistakes; averaging can help. Worth checking before locking the design.",
+   "metrics": {
+    "n": 185614,
+    "attend_rate": 0.7780393720301271,
+    "attend_auc": 0.7849871935494619,
+    "not_attend_pr_auc": 0.5311579230413688,
+    "attend_brier": 0.1385430679736734,
+    "attend_ece": 0.00734652939097164,
+    "attend_acc_at_0_5": 0.8051170709105994,
+    "attend_acc_best": 0.8051170709105994,
+    "majority_baseline_acc": 0.7780393720301271,
+    "noshow_auc": 0.747582257220545,
+    "noshow_pr_auc": 0.34073574503591236,
+    "noshow_brier": 0.09719183161333303,
+    "wasted_auc": 0.7410951493191528,
+    "multi_logloss": 0.9420957215388773,
+    "top1_acc": 0.6655047571842642,
+    "by_snapshot": {
+     "at_booking": {
+      "n": 45911,
+      "attend_auc": 0.7724819891231887,
+      "attend_acc": 0.7656770708544793,
+      "majority_acc": 0.7255559669795909,
+      "noshow_auc": 0.7135710472168989,
+      "attend_ece": 0.009628625831338883,
+      "top1_acc": 0.6171287926640674
+     },
+     "t_minus_72h": {
+      "n": 25376,
+      "attend_auc": 0.7737602357295035,
+      "attend_acc": 0.7676544766708702,
+      "majority_acc": 0.7286018284993695,
+      "noshow_auc": 0.7281602981231898,
+      "attend_ece": 0.010534756849106583,
+      "top1_acc": 0.625906368221942
+     },
+     "t_minus_20h": {
+      "n": 32915,
+      "attend_auc": 0.7750479985059383,
+      "attend_acc": 0.8313534862524685,
+      "majority_acc": 0.8161020811180313,
+      "noshow_auc": 0.7764804905563134,
+      "attend_ece": 0.009856168529127378,
+      "top1_acc": 0.7032963694364271
+     },
+     "t_minus_2h": {
+      "n": 37932,
+      "attend_auc": 0.7755656844246885,
+      "attend_acc": 0.8672624696825899,
+      "majority_acc": 0.8570336391437309,
+      "noshow_auc": 0.7807636432402623,
+      "attend_ece": 0.007144288481946793,
+      "top1_acc": 0.7338395022672151
+     },
+     "random_time": {
+      "n": 43480,
+      "attend_auc": 0.7781280972513959,
+      "attend_acc": 0.7945492180312788,
+      "majority_acc": 0.7645814167433302,
+      "noshow_auc": 0.7322066604372638,
+      "attend_ece": 0.0066876623050704034,
+      "top1_acc": 0.6514719411223551
+     }
+    },
+    "catboost_auc": 0.7775257572284819,
+    "catboost_logloss": 0.9557185249756974,
+    "lgbm_logloss": 0.9422916824826282,
+    "blend_weight": 0.1,
+    "seconds": 712
+   },
+   "verdict": "CatBoost alone: AUC 0.7775. Best blend weight on validation = 0.1; blend changes test log loss by -0.0002. Not worth doubling the serving cost and complexity, so kept LightGBM alone.",
+   "extra": {},
+   "logged_at": "2026-09-30 10:34"
+  },
+  {
+   "name": "13b_one_model_vs_two_by_horizon",
+   "what": "Tried two specialist models (far from the visit: more than 30h; close to the visit: 30h or less) against one shared model that knows the hours left.",
+   "why": "Near the visit, reminder replies dominate; far away, history dominates. Specialists might learn each regime better.",
+   "metrics": {
+    "n": 185614,
+    "attend_rate": 0.7780393720301271,
+    "attend_auc": 0.783216799221442,
+    "not_attend_pr_auc": 0.5286257384645945,
+    "attend_brier": 0.13894363190722556,
+    "attend_ece": 0.0077717096124075855,
+    "attend_acc_at_0_5": 0.8043682049845378,
+    "attend_acc_best": 0.8043682049845378,
+    "majority_baseline_acc": 0.7780393720301271,
+    "noshow_auc": 0.7449841044442401,
+    "noshow_pr_auc": 0.3372479889602001,
+    "noshow_brier": 0.0974871452927168,
+    "wasted_auc": 0.7387163556698508,
+    "multi_logloss": 0.9455713446117857,
+    "top1_acc": 0.6653000312476429,
+    "by_snapshot": {
+     "at_booking": {
+      "n": 45911,
+      "attend_auc": 0.7714978678571787,
+      "attend_acc": 0.7646751323212302,
+      "majority_acc": 0.7255559669795909,
+      "noshow_auc": 0.7122854522247687,
+      "attend_ece": 0.009798297338487444,
+      "top1_acc": 0.6175208555683823
+     },
+     "t_minus_72h": {
+      "n": 25376,
+      "attend_auc": 0.7713192566718156,
+      "attend_acc": 0.7671421815889029,
+      "majority_acc": 0.7286018284993695,
+      "noshow_auc": 0.7259061802307523,
+      "attend_ece": 0.014482795861593184,
+      "top1_acc": 0.6253546658259773
+     },
+     "t_minus_20h": {
+      "n": 32915,
+      "attend_auc": 0.772518915415751,
+      "attend_acc": 0.830806623120158,
+      "majority_acc": 0.8161020811180313,
+      "noshow_auc": 0.7728214718611165,
+      "attend_ece": 0.0061042784535894875,
+      "top1_acc": 0.7036001822877108
+     },
+     "t_minus_2h": {
+      "n": 37932,
+      "attend_auc": 0.7725782083455668,
+      "attend_acc": 0.8672624696825899,
+      "majority_acc": 0.8570336391437309,
+      "noshow_auc": 0.7776464506813988,
+      "attend_ece": 0.00731859910525504,
+      "top1_acc": 0.7332067910998629
+     },
+     "random_time": {
+      "n": 43480,
+      "attend_auc": 0.7765823632422817,
+      "attend_acc": 0.7931232750689973,
+      "majority_acc": 0.7645814167433302,
+      "noshow_auc": 0.7295623945020497,
+      "attend_ece": 0.007956026610094558,
+      "top1_acc": 0.6508279668813247
+     }
+    },
+    "one_model_logloss": 0.9449198226367691,
+    "one_model_auc": 0.7832898556924017
+   },
+   "verdict": "No gain (log loss 0.9456 vs 0.9449, AUC the same). Kept ONE model: simpler to run, monitor and explain.",
+   "extra": {},
+   "logged_at": "2026-09-30 10:18"
+  },
+  {
+   "name": "14_ceiling_test",
+   "what": "Cheated on purpose: gave a model each patient's hidden reliability, flakiness and digital habits (known only to the simulator). This is the best any model could possibly do on this hospital.",
+   "why": "Tells us whether we are close to the limit or leaving accuracy on the table. The rest is true randomness of daily life.",
+   "metrics": {
+    "n": 185614,
+    "attend_rate": 0.7780393720301271,
+    "attend_auc": 0.8120092422281384,
+    "not_attend_pr_auc": 0.5826687907964704,
+    "attend_brier": 0.13027418084563716,
+    "attend_ece": 0.006393052604006064,
+    "attend_acc_at_0_5": 0.8174868275022358,
+    "attend_acc_best": 0.8174868275022358,
+    "majority_baseline_acc": 0.7780393720301271,
+    "noshow_auc": 0.7768701597928093,
+    "noshow_pr_auc": 0.385890735352186,
+    "noshow_brier": 0.09348169637871759,
+    "wasted_auc": 0.7705829081111321,
+    "multi_logloss": 0.9103534584111591,
+    "top1_acc": 0.675886517180816,
+    "by_snapshot": {
+     "at_booking": {
+      "n": 45911,
+      "attend_auc": 0.8022942561992725,
+      "attend_acc": 0.7835594955457298,
+      "majority_acc": 0.7255559669795909,
+      "noshow_auc": 0.7470004749099854,
+      "attend_ece": 0.008588460113906609,
+      "top1_acc": 0.6283679292544271
+     },
+     "t_minus_72h": {
+      "n": 25376,
+      "attend_auc": 0.8043319515079361,
+      "attend_acc": 0.7856636191677175,
+      "majority_acc": 0.7286018284993695,
+      "noshow_auc": 0.758348088483806,
+      "attend_ece": 0.011377235890637475,
+      "top1_acc": 0.6374921185372006
+     },
+     "t_minus_20h": {
+      "n": 32915,
+      "attend_auc": 0.8009603772636378,
+      "attend_acc": 0.8394349080966125,
+      "majority_acc": 0.8161020811180313,
+      "noshow_auc": 0.8008450728139015,
+      "attend_ece": 0.008813782380679747,
+      "top1_acc": 0.7132614309585296
+     },
+     "t_minus_2h": {
+      "n": 37932,
+      "attend_auc": 0.8035538260027194,
+      "attend_acc": 0.8734050405989666,
+      "majority_acc": 0.8570336391437309,
+      "noshow_auc": 0.8080049236900636,
+      "attend_ece": 0.007143422720722935,
+      "top1_acc": 0.743989243910155
+     },
+     "random_time": {
+      "n": 43480,
+      "attend_auc": 0.8072782037102106,
+      "attend_acc": 0.8064857405703771,
+      "majority_acc": 0.7645814167433302,
+      "noshow_auc": 0.7638638172172655,
+      "attend_ece": 0.006754694448555481,
+      "top1_acc": 0.6607635694572217
+     }
+    },
+    "real_auc": 0.7832898556924017,
+    "real_acc": 0.8041958041958042,
+    "real_logloss": 0.9449198226367691,
+    "share_of_achievable": 0.9079534108328198
+   },
+   "verdict": "Our real model captures about 91% of the achievable signal (AUC above chance). The remaining gap is mostly patients with little history, whose true character the hospital cannot see yet. This gap closes as history builds up.",
+   "extra": {},
+   "logged_at": "2026-09-30 09:57"
+  },
+  {
+   "name": "15_leakage_test",
+   "what": "Froze the database at 3 different moments and recomputed all 125 features for 1,800 scoring moments before each freeze. Every feature must match exactly whether or not the future exists.",
+   "why": "The number one reason no-show models look great in testing and fail in real life is accidental use of future information.",
+   "metrics": {
+    "freeze_points": 3,
+    "rows_checked": 1800,
+    "features_checked": 125,
+    "first_run_mismatches": 100,
+    "final_mismatches": 0
+   },
+   "verdict": "First run FAILED: 2 booking-count features differed in ~100 rows. Cause: many appointments booked at the exact same second (e.g. a physio series) were counted in a different order. Fixed with order-stable counting. Second run: 0 mismatches. This test now ships in tests/ and runs before every retrain.",
+   "extra": {},
+   "logged_at": "2026-09-30 08:42"
+  },
+  {
+   "name": "16_fairness_audit",
+   "what": "Checked accuracy (AUC) and calibration separately for men/women, 5 age bands, 5 payer types, local vs out-of-town and 5 languages.",
+   "why": "A model used to decide who gets extra calls or whose slot is overbooked must not be systematically wrong for any group.",
+   "metrics": {
+    "auc_gap_by_attribute": {
+     "gender": 0.0018902512293634821,
+     "age_band": 0.027473148894601174,
+     "payer_type": 0.03853779070750141,
+     "is_out_of_town": 0.004884478133248771,
+     "preferred_language": 0.027287088211183974
+    },
+    "worst_calibration_gap": 0.013509937910415326
+   },
+   "verdict": "Calibration is within about 1-2 points for every group, so no group is systematically over or under-predicted. AUC differs by age and payer mostly because some groups are simply more predictable (e.g. dialysis-heavy older patients). Monitored every retrain.",
+   "extra": {},
+   "logged_at": "2026-09-30 10:36"
+  },
+  {
+   "name": "17_self_learning_backtest",
+   "what": "Back-tested 9 months (Jan to Sep 2026). A frozen model vs the same model retrained every month on all outcomes known so far.",
+   "why": "You want a model that learns with time. This proves (or disproves) that monthly retraining is worth it, including when a new clinic opens.",
+   "metrics": {
+    "months": 9,
+    "learning_wins": 8,
+    "avg_logloss_static": 0.9481148881350868,
+    "avg_logloss_learning": 0.94059844989558,
+    "avg_auc_static": 0.7869618857520462,
+    "avg_auc_learning": 0.7892710658022443,
+    "s82_gap_static": 0.07041269862132046,
+    "s82_gap_learning": 0.04303841471597398
+   },
+   "verdict": "Retraining won 8 of 9 months. Average log loss 0.948 to 0.941. At the new Sector 82 clinic the frozen model stayed 7 points too optimistic; the learning model cut that to 4 points and kept closing the gap. Monthly retraining adopted.",
+   "extra": {
+    "monthly": [
+     {
+      "month": "2026-01",
+      "model": "static",
+      "attend_auc": 0.7960145247598586,
+      "noshow_auc": 0.7528638492230392,
+      "logloss": 0.9277946517594136,
+      "attend_ece": 0.03756821473066677,
+      "s82_actual_attend": 0.7100825260136348,
+      "s82_predicted_attend": 0.8004912723977985,
+      "s82_logloss": 1.051432965846364
+     },
+     {
+      "month": "2026-01",
+      "model": "learning",
+      "attend_auc": 0.7960145247598586,
+      "noshow_auc": 0.7528638492230392,
+      "logloss": 0.9277946517594136,
+      "attend_ece": 0.03756821473066677,
+      "s82_actual_attend": 0.7100825260136348,
+      "s82_predicted_attend": 0.8004912723977985,
+      "s82_logloss": 1.051432965846364
+     },
+     {
+      "month": "2026-02",
+      "model": "static",
+      "attend_auc": 0.79124218261599,
+      "noshow_auc": 0.7464683730740402,
+      "logloss": 0.9067271056482139,
+      "attend_ece": 0.03685016822847193,
+      "s82_actual_attend": 0.7092419522326064,
+      "s82_predicted_attend": 0.7964237847002373,
+      "s82_logloss": 1.032186967023235
+     },
+     {
+      "month": "2026-02",
+      "model": "learning",
+      "attend_auc": 0.7926300296769725,
+      "noshow_auc": 0.7474838817739051,
+      "logloss": 0.9016336429967806,
+      "attend_ece": 0.03406372140288727,
+      "s82_actual_attend": 0.7092419522326064,
+      "s82_predicted_attend": 0.7776983053251424,
+      "s82_logloss": 1.0194392763047522
+     },
+     {
+      "month": "2026-03",
+      "model": "static",
+      "attend_auc": 0.7921959026907349,
+      "noshow_auc": 0.7509700390268946,
+      "logloss": 0.951366533097836,
+      "attend_ece": 0.038658966044945654,
+      "s82_actual_attend": 0.7161911819192294,
+      "s82_predicted_attend": 0.7938534015714627,
+      "s82_logloss": 0.9669999730339821
+     },
+     {
+      "month": "2026-03",
+      "model": "learning",
+      "attend_auc": 0.7936697510324391,
+      "noshow_auc": 0.7535279287733767,
+      "logloss": 0.947148688376427,
+      "attend_ece": 0.031508793482406934,
+      "s82_actual_attend": 0.7161911819192294,
+      "s82_predicted_attend": 0.7589365707019703,
+      "s82_logloss": 0.963897833685136
+     },
+     {
+      "month": "2026-04",
+      "model": "static",
+      "attend_auc": 0.7928307541624688,
+      "noshow_auc": 0.7501937979613902,
+      "logloss": 0.9242780176358893,
+      "attend_ece": 0.03825874289698135,
+      "s82_actual_attend": 0.740463458110517,
+      "s82_predicted_attend": 0.8032867027729883,
+      "s82_logloss": 1.060609228114097
+     },
+     {
+      "month": "2026-04",
+      "model": "learning",
+      "attend_auc": 0.7955138426866188,
+      "noshow_auc": 0.7515617614119835,
+      "logloss": 0.9172305441164446,
+      "attend_ece": 0.026057207792489847,
+      "s82_actual_attend": 0.740463458110517,
+      "s82_predicted_attend": 0.7615023426238541,
+      "s82_logloss": 1.0390693218710678
+     },
+     {
+      "month": "2026-05",
+      "model": "static",
+      "attend_auc": 0.7866554732369098,
+      "noshow_auc": 0.7463502074167857,
+      "logloss": 0.9452146853020523,
+      "attend_ece": 0.03831543848364505,
+      "s82_actual_attend": 0.7383239483272607,
+      "s82_predicted_attend": 0.7923756004126306,
+      "s82_logloss": 1.0373612332163533
+     },
+     {
+      "month": "2026-05",
+      "model": "learning",
+      "attend_auc": 0.787521570225191,
+      "noshow_auc": 0.7468953358000733,
+      "logloss": 0.9359194391816271,
+      "attend_ece": 0.0260309450949178,
+      "s82_actual_attend": 0.7383239483272607,
+      "s82_predicted_attend": 0.7539835166917819,
+      "s82_logloss": 1.021044828081983
+     },
+     {
+      "month": "2026-06",
+      "model": "static",
+      "attend_auc": 0.7861159346244484,
+      "noshow_auc": 0.7428009662301736,
+      "logloss": 0.9994617832834369,
+      "attend_ece": 0.038820458635441715,
+      "s82_actual_attend": 0.728494623655914,
+      "s82_predicted_attend": 0.8015757714843269,
+      "s82_logloss": 1.0140796155267675
+     },
+     {
+      "month": "2026-06",
+      "model": "learning",
+      "attend_auc": 0.7892768642730127,
+      "noshow_auc": 0.7427134160212148,
+      "logloss": 0.991762777036324,
+      "attend_ece": 0.03038478427132554,
+      "s82_actual_attend": 0.728494623655914,
+      "s82_predicted_attend": 0.7736699064038479,
+      "s82_logloss": 0.991009231053559
+     },
+     {
+      "month": "2026-07",
+      "model": "static",
+      "attend_auc": 0.7679670691639287,
+      "noshow_auc": 0.7309610446830108,
+      "logloss": 0.9752186092500982,
+      "attend_ece": 0.02947711635610725,
+      "s82_actual_attend": 0.7546213476446034,
+      "s82_predicted_attend": 0.8068360309060424,
+      "s82_logloss": 1.0229793323973186
+     },
+     {
+      "month": "2026-07",
+      "model": "learning",
+      "attend_auc": 0.7726862082608301,
+      "noshow_auc": 0.7379218896671664,
+      "logloss": 0.9626085839300449,
+      "attend_ece": 0.02196193690255631,
+      "s82_actual_attend": 0.7546213476446034,
+      "s82_predicted_attend": 0.7823210092197891,
+      "s82_logloss": 1.0051491946748339
+     },
+     {
+      "month": "2026-08",
+      "model": "static",
+      "attend_auc": 0.7823746233746242,
+      "noshow_auc": 0.7358345609270417,
+      "logloss": 0.9679321936402213,
+      "attend_ece": 0.027732383266600005,
+      "s82_actual_attend": 0.7376152073732719,
+      "s82_predicted_attend": 0.7942718826261693,
+      "s82_logloss": 1.00729163709237
+     },
+     {
+      "month": "2026-08",
+      "model": "learning",
+      "attend_auc": 0.7855782935991289,
+      "noshow_auc": 0.7378416331527089,
+      "logloss": 0.9584919825618784,
+      "attend_ece": 0.01950239423867539,
+      "s82_actual_attend": 0.7376152073732719,
+      "s82_predicted_attend": 0.7583642218866161,
+      "s82_logloss": 0.9941047173980714
+     },
+     {
+      "month": "2026-09",
+      "model": "static",
+      "attend_auc": 0.7872605071394518,
+      "noshow_auc": 0.7456683843615013,
+      "logloss": 0.9350404135986197,
+      "attend_ece": 0.03367325035652883,
+      "s82_actual_attend": 0.7141748577340921,
+      "s82_predicted_attend": 0.7938089437313578,
+      "s82_logloss": 1.04417220769728
+     },
+     {
+      "month": "2026-09",
+      "model": "learning",
+      "attend_auc": 0.7905485077061458,
+      "noshow_auc": 0.7521645045823815,
+      "logloss": 0.9227957391012798,
+      "attend_ece": 0.02852223254713703,
+      "s82_actual_attend": 0.7141748577340921,
+      "s82_predicted_attend": 0.7695876902040951,
+      "s82_logloss": 1.022616006755649
+     }
+    ]
+   },
+   "logged_at": "2026-09-30 10:15"
+  },
+  {
+   "name": "18_business_impact",
+   "what": "Replayed the 4 test months as if staff used the model the day before (20h ahead): (a) call list of the riskiest patients, (b) per-session overbooking that keeps the chance of an overfull clinic under 10%.",
+   "why": "A model is only useful if it changes decisions. This checks the value in slots and effort, not just statistics.",
+   "metrics": {
+    "base_wasted_rate": 0.15965365334953668,
+    "top_10pct": {
+     "share_of_wasted_caught": 0.3223596574690771,
+     "wasted_rate_in_list": 0.514737161956852,
+     "random_list_catch": 0.1
+    },
+    "top_20pct": {
+     "share_of_wasted_caught": 0.5025689819219791,
+     "wasted_rate_in_list": 0.4011848701200061,
+     "random_list_catch": 0.2
+    },
+    "top_30pct": {
+     "share_of_wasted_caught": 0.629686013320647,
+     "wasted_rate_in_list": 0.3351225440550942,
+     "random_list_catch": 0.3
+    },
+    "sessions": 971,
+    "model_recovered_slots": 389,
+    "model_overflow_patients": 38,
+    "model30_recovered_slots": 940,
+    "model30_overflow_patients": 313,
+    "flat_rule_recovered": 960,
+    "flat_rule_overflow": 692,
+    "session_empty_mae_model": 0.7812446930945299,
+    "session_empty_mae_naive": 1.1296005862242617,
+    "median_fee_inr": 1600.0,
+    "test_months": 4
+   },
+   "verdict": "Calling the riskiest 20% reaches 50% of all empty slots (random: 20%). Overbooking: the model's cautious setting fills 389 slots with only 38 patients over capacity; a flat rule based on the average fills 960 but pushes 692 patients over capacity. The model knows WHICH sessions will have gaps.",
+   "extra": {},
+   "logged_at": "2026-09-30 10:36"
+  }
+ ],
+ "registry": [
+  {
+   "model_version": "v1.0.0-2026-09-30",
+   "trained_at": "2026-09-30 09:50",
+   "train_from": "2024-08-01",
+   "train_to": "2026-09-30",
+   "status": "champion",
+   "metrics": {
+    "attend_auc": 0.7849059854804055,
+    "noshow_auc": 0.7473039510850852,
+    "wasted_auc": 0.7408758891704601,
+    "attend_brier": 0.1385672902915662,
+    "attend_ece": 0.006771792103442967,
+    "multi_logloss": 0.9422916824826282,
+    "attend_acc_best": 0.8049769952697533
+   }
+  }
+ ],
+ "selflearn": [
+  {
+   "month": "2026-01",
+   "model": "static",
+   "attend_auc": 0.7960145247598586,
+   "noshow_auc": 0.7528638492230392,
+   "logloss": 0.9277946517594136,
+   "attend_ece": 0.0375682147306667,
+   "s82_actual_attend": 0.7100825260136348,
+   "s82_predicted_attend": 0.8004912723977985,
+   "s82_logloss": 1.051432965846364
+  },
+  {
+   "month": "2026-01",
+   "model": "learning",
+   "attend_auc": 0.7960145247598586,
+   "noshow_auc": 0.7528638492230392,
+   "logloss": 0.9277946517594136,
+   "attend_ece": 0.0375682147306667,
+   "s82_actual_attend": 0.7100825260136348,
+   "s82_predicted_attend": 0.8004912723977985,
+   "s82_logloss": 1.051432965846364
+  },
+  {
+   "month": "2026-02",
+   "model": "static",
+   "attend_auc": 0.79124218261599,
+   "noshow_auc": 0.7464683730740402,
+   "logloss": 0.906727105648214,
+   "attend_ece": 0.0368501682284719,
+   "s82_actual_attend": 0.7092419522326064,
+   "s82_predicted_attend": 0.7964237847002373,
+   "s82_logloss": 1.032186967023235
+  },
+  {
+   "month": "2026-02",
+   "model": "learning",
+   "attend_auc": 0.7926300296769725,
+   "noshow_auc": 0.7474838817739051,
+   "logloss": 0.9016336429967806,
+   "attend_ece": 0.0340637214028872,
+   "s82_actual_attend": 0.7092419522326064,
+   "s82_predicted_attend": 0.7776983053251424,
+   "s82_logloss": 1.0194392763047522
+  },
+  {
+   "month": "2026-03",
+   "model": "static",
+   "attend_auc": 0.7921959026907349,
+   "noshow_auc": 0.7509700390268946,
+   "logloss": 0.951366533097836,
+   "attend_ece": 0.0386589660449456,
+   "s82_actual_attend": 0.7161911819192294,
+   "s82_predicted_attend": 0.7938534015714627,
+   "s82_logloss": 0.966999973033982
+  },
+  {
+   "month": "2026-03",
+   "model": "learning",
+   "attend_auc": 0.7936697510324391,
+   "noshow_auc": 0.7535279287733767,
+   "logloss": 0.947148688376427,
+   "attend_ece": 0.0315087934824069,
+   "s82_actual_attend": 0.7161911819192294,
+   "s82_predicted_attend": 0.7589365707019703,
+   "s82_logloss": 0.963897833685136
+  },
+  {
+   "month": "2026-04",
+   "model": "static",
+   "attend_auc": 0.7928307541624688,
+   "noshow_auc": 0.7501937979613902,
+   "logloss": 0.9242780176358892,
+   "attend_ece": 0.0382587428969813,
+   "s82_actual_attend": 0.740463458110517,
+   "s82_predicted_attend": 0.8032867027729883,
+   "s82_logloss": 1.060609228114097
+  },
+  {
+   "month": "2026-04",
+   "model": "learning",
+   "attend_auc": 0.7955138426866188,
+   "noshow_auc": 0.7515617614119835,
+   "logloss": 0.9172305441164446,
+   "attend_ece": 0.0260572077924898,
+   "s82_actual_attend": 0.740463458110517,
+   "s82_predicted_attend": 0.7615023426238541,
+   "s82_logloss": 1.0390693218710678
+  },
+  {
+   "month": "2026-05",
+   "model": "static",
+   "attend_auc": 0.7866554732369098,
+   "noshow_auc": 0.7463502074167857,
+   "logloss": 0.9452146853020524,
+   "attend_ece": 0.038315438483645,
+   "s82_actual_attend": 0.7383239483272607,
+   "s82_predicted_attend": 0.7923756004126306,
+   "s82_logloss": 1.037361233216353
+  },
+  {
+   "month": "2026-05",
+   "model": "learning",
+   "attend_auc": 0.787521570225191,
+   "noshow_auc": 0.7468953358000733,
+   "logloss": 0.9359194391816272,
+   "attend_ece": 0.0260309450949178,
+   "s82_actual_attend": 0.7383239483272607,
+   "s82_predicted_attend": 0.7539835166917819,
+   "s82_logloss": 1.021044828081983
+  },
+  {
+   "month": "2026-06",
+   "model": "static",
+   "attend_auc": 0.7861159346244484,
+   "noshow_auc": 0.7428009662301736,
+   "logloss": 0.9994617832834368,
+   "attend_ece": 0.0388204586354417,
+   "s82_actual_attend": 0.728494623655914,
+   "s82_predicted_attend": 0.8015757714843269,
+   "s82_logloss": 1.0140796155267675
+  },
+  {
+   "month": "2026-06",
+   "model": "learning",
+   "attend_auc": 0.7892768642730127,
+   "noshow_auc": 0.7427134160212148,
+   "logloss": 0.991762777036324,
+   "attend_ece": 0.0303847842713255,
+   "s82_actual_attend": 0.728494623655914,
+   "s82_predicted_attend": 0.7736699064038479,
+   "s82_logloss": 0.991009231053559
+  },
+  {
+   "month": "2026-07",
+   "model": "static",
+   "attend_auc": 0.7679670691639287,
+   "noshow_auc": 0.7309610446830108,
+   "logloss": 0.9752186092500982,
+   "attend_ece": 0.0294771163561072,
+   "s82_actual_attend": 0.7546213476446034,
+   "s82_predicted_attend": 0.8068360309060424,
+   "s82_logloss": 1.0229793323973186
+  },
+  {
+   "month": "2026-07",
+   "model": "learning",
+   "attend_auc": 0.7726862082608301,
+   "noshow_auc": 0.7379218896671664,
+   "logloss": 0.9626085839300448,
+   "attend_ece": 0.0219619369025563,
+   "s82_actual_attend": 0.7546213476446034,
+   "s82_predicted_attend": 0.7823210092197891,
+   "s82_logloss": 1.005149194674834
+  },
+  {
+   "month": "2026-08",
+   "model": "static",
+   "attend_auc": 0.7823746233746242,
+   "noshow_auc": 0.7358345609270417,
+   "logloss": 0.9679321936402212,
+   "attend_ece": 0.0277323832666,
+   "s82_actual_attend": 0.7376152073732719,
+   "s82_predicted_attend": 0.7942718826261693,
+   "s82_logloss": 1.00729163709237
+  },
+  {
+   "month": "2026-08",
+   "model": "learning",
+   "attend_auc": 0.7855782935991289,
+   "noshow_auc": 0.7378416331527089,
+   "logloss": 0.9584919825618784,
+   "attend_ece": 0.0195023942386753,
+   "s82_actual_attend": 0.7376152073732719,
+   "s82_predicted_attend": 0.7583642218866161,
+   "s82_logloss": 0.9941047173980714
+  },
+  {
+   "month": "2026-09",
+   "model": "static",
+   "attend_auc": 0.7872605071394518,
+   "noshow_auc": 0.7456683843615013,
+   "logloss": 0.9350404135986196,
+   "attend_ece": 0.0336732503565288,
+   "s82_actual_attend": 0.7141748577340921,
+   "s82_predicted_attend": 0.7938089437313578,
+   "s82_logloss": 1.04417220769728
+  },
+  {
+   "month": "2026-09",
+   "model": "learning",
+   "attend_auc": 0.7905485077061458,
+   "noshow_auc": 0.7521645045823815,
+   "logloss": 0.9227957391012798,
+   "attend_ece": 0.028522232547137,
+   "s82_actual_attend": 0.7141748577340921,
+   "s82_predicted_attend": 0.7695876902040951,
+   "s82_logloss": 1.022616006755649
+  }
+ ]
+}

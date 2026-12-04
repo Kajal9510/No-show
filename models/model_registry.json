@@ -1,0 +1,18 @@
+[
+ {
+  "model_version": "v1.0.0-2026-09-30",
+  "trained_at": "2026-09-30 09:50",
+  "train_from": "2024-08-01",
+  "train_to": "2026-09-30",
+  "status": "champion",
+  "metrics": {
+   "attend_auc": 0.7849059854804055,
+   "noshow_auc": 0.7473039510850852,
+   "wasted_auc": 0.7408758891704601,
+   "attend_brier": 0.1385672902915662,
+   "attend_ece": 0.006771792103442967,
+   "multi_logloss": 0.9422916824826282,
+   "attend_acc_best": 0.8049769952697533
+  }
+ }
+]

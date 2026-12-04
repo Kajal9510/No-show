@@ -1,0 +1,354 @@
+<title>Appointment Attendance AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* Layout: a clinical case file. Sticky tab strip, one reading column for prose, full-width panels for data. */
+:root{
+  --bg:#f3f6f5; --surface:#ffffff; --sunk:#e9efee; --ink:#11282c; --muted:#5a6d70; --line:#d5dfdd;
+  --accent:#0d6b63; --accent-soft:#d8ece9; --saffron:#b8651a;
+  --high:#b8352a; --high-soft:#f7e1de; --med:#a8700b; --med-soft:#f6ecd6; --low:#2d7d50; --low-soft:#deefe4;
+  --f-display:"Newsreader", Georgia, "Times New Roman", serif;
+  --f-body:"Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1618; --surface:#152124; --sunk:#1b2a2e; --ink:#e2ecea; --muted:#94a8a9; --line:#26383b;
+  --accent:#5cc4b8; --accent-soft:#17383a; --saffron:#e39b52;
+  --high:#f07f73; --high-soft:#3d1f1c; --med:#e4b24c; --med-soft:#3a2f17; --low:#6fcf97; --low-soft:#16342a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1618; --surface:#152124; --sunk:#1b2a2e; --ink:#e2ecea; --muted:#94a8a9; --line:#26383b;
+  --accent:#5cc4b8; --accent-soft:#17383a; --saffron:#e39b52;
+  --high:#f07f73; --high-soft:#3d1f1c; --med:#e4b24c; --med-soft:#3a2f17; --low:#6fcf97; --low-soft:#16342a; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:0 64px}
+header.top{padding-block:36px 18px;display:grid;gap:10px}
+.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:650 clamp(30px,4.4vw,46px)/1.08 var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font:650 28px/1.15 var(--f-display);margin:0;text-wrap:balance}
+h3{font:600 16px/1.3 var(--f-body);margin:0}
+.lede{max-width:68ch;color:var(--muted);font-size:16.5px;margin:0}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:thin}
+nav.tabs button{font:600 13.5px var(--f-body);color:var(--muted);background:none;border:0;padding:8px 12px;border-radius:6px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--accent);background:var(--accent-soft)}
+nav.tabs button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section.panel{padding-top:28px;display:grid;gap:22px}
+.prose{max-width:70ch;display:grid;gap:12px}
+.prose p{margin:0}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:10px;min-width:0}
+.card .cap{font-size:13px;color:var(--muted)}
+.chart{position:relative;height:280px}
+.chart.tall{height:340px}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stat{background:var(--surface);padding:16px 18px;display:grid;gap:4px;align-content:start}
+.stat b{font:650 30px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.note{border-left:3px solid var(--saffron);background:var(--surface);padding:14px 16px;border-radius:0 8px 8px 0;max-width:80ch}
+.note p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11.5px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--sunk);position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:12.5px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.scroll.max{max-height:620px;overflow-y:auto}
+.pill{display:inline-block;font:600 11px/1 var(--f-mono);letter-spacing:.04em;padding:5px 8px;border-radius:999px}
+.pill.HIGH{color:var(--high);background:var(--high-soft)} .pill.MEDIUM{color:var(--med);background:var(--med-soft)} .pill.LOW{color:var(--low);background:var(--low-soft)}
+.bar{height:6px;background:var(--sunk);border-radius:3px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--high)}
+.reasons{display:grid;gap:2px;font-size:12.5px}
+.reasons .up::before{content:"\25B2 ";color:var(--high);font-size:9px}
+.reasons .down::before{content:"\25BC ";color:var(--low);font-size:9px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:600 12.5px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+input[type=search]{font:14px var(--f-body);padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0;flex:1 1 200px;max-width:320px}
+.journey{display:grid;gap:0;border-left:2px solid var(--line);margin-left:8px}
+.step{position:relative;padding:0 0 22px 22px;display:grid;gap:6px}
+.step::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.step.fail::before{border-color:var(--saffron);background:var(--saffron)}
+.step .k{font:500 12px var(--f-mono);color:var(--accent)}
+.step p{margin:0;max-width:80ch}
+.step .v{font-size:14px;color:var(--ink)}
+.step .why{font-size:13.5px;color:var(--muted)}
+.mets{display:flex;flex-wrap:wrap;gap:6px}
+.mets span{font:500 11.5px var(--f-mono);background:var(--sunk);padding:3px 7px;border-radius:5px;font-variant-numeric:tabular-nums}
+details.tbl{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+details.tbl summary{cursor:pointer;padding:12px 16px;font-weight:600;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+details.tbl summary small{font:400 12px var(--f-mono);color:var(--muted)}
+details.tbl .scroll{border:0;border-top:1px solid var(--line);border-radius:0 0 10px 10px}
+code,.mono{font-family:var(--f-mono);font-size:12.5px}
+ol.plan{display:grid;gap:10px;padding-left:22px;margin:0;max-width:80ch}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.flow span.n{background:var(--surface);border:1px solid var(--line);padding:8px 12px;border-radius:8px}
+.flow span.a{color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Private multi-specialty hospital · Gurugram · model v1.0.0</div>
+  <h1>Appointment Attendance AI</h1>
+  <p class="lede" id="lede"></p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Report sections">
+  <button role="tab" data-tab="overview" aria-selected="true">Results</button>
+  <button role="tab" data-tab="journey" aria-selected="false">Model journey</button>
+  <button role="tab" data-tab="daysheet" aria-selected="false">Staff day sheet</button>
+  <button role="tab" data-tab="drivers" aria-selected="false">What drives risk</button>
+  <button role="tab" data-tab="learning" aria-selected="false">Self-learning</button>
+  <button role="tab" data-tab="data" aria-selected="false">Data blueprint</button>
+  <button role="tab" data-tab="golive" aria-selected="false">Go-live plan</button>
+</nav>
+
+<section class="panel" id="overview" role="tabpanel">
+  <div class="stat-row" id="stats"></div>
+  <div class="note"><p id="honest"></p></div>
+  <div class="grid g2">
+    <div class="card"><h3>The score sharpens as the visit gets closer</h3>
+      <div class="cap">Accuracy on 4 unseen months (Jun to Sep 2026). Grey = the lazy guess "everyone comes". Dots = ranking skill (AUC, right axis).</div>
+      <div class="chart"><canvas id="cHorizon" aria-label="Accuracy by time before visit"></canvas></div></div>
+    <div class="card"><h3>Probabilities you can take at face value</h3>
+      <div class="cap">Day-before scores grouped into 10 buckets. When the model says 30%, about 30 in 100 slots really go empty.</div>
+      <div class="chart"><canvas id="cCal" aria-label="Calibration chart"></canvas></div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>Call list: who to ring the day before</h3>
+      <div class="cap">Share of all empty slots found if staff call the riskiest X% of tomorrow's patients, vs calling at random.</div>
+      <div class="chart"><canvas id="cTarget" aria-label="Targeting chart"></canvas></div></div>
+    <div class="card"><h3>Smarter overbooking, 4 test months</h3>
+      <div class="cap">Extra bookings per doctor or service session. The model places extras where gaps are likely; a flat rule adds them everywhere and overfills good sessions.</div>
+      <div class="scroll"><table id="tOver"></table></div>
+      <div class="cap" id="overNote"></div></div>
+  </div>
+</section>
+
+<section class="panel" id="journey" role="tabpanel" hidden>
+  <div class="prose"><h2>Built, tested, rethought: 19 cycles</h2>
+    <p class="muted">Every cycle was scored on the same 4 test months the model never trained on. Orange dots mark cycles where a check failed and the design was reworked.</p></div>
+  <div class="card"><h3>Ranking skill (AUC) through the cycles</h3><div class="cap">Dashed line: the ceiling, a model given every patient's hidden character from the simulator.</div>
+    <div class="chart"><canvas id="cJourney"></canvas></div></div>
+  <div class="journey" id="steps"></div>
+</section>
+
+<section class="panel" id="daysheet" role="tabpanel" hidden>
+  <div class="prose"><h2 id="dsTitle">Day sheet</h2>
+    <p class="muted" id="dsSub"></p></div>
+  <div class="card"><h3>Sessions with the most expected empty slots</h3>
+    <div class="scroll"><table id="tSess"></table></div></div>
+  <div class="filters">
+    <button class="chip" data-f="ALL" aria-pressed="true">All</button>
+    <button class="chip" data-f="HIGH" aria-pressed="false">High</button>
+    <button class="chip" data-f="MEDIUM" aria-pressed="false">Medium</button>
+    <button class="chip" data-f="LOW" aria-pressed="false">Low</button>
+    <input type="search" id="q" placeholder="Search doctor, service or appointment" aria-label="Search appointments">
+    <span class="muted" id="count"></span>
+  </div>
+  <div class="scroll max"><table id="tAppts"></table></div>
+</section>
+
+<section class="panel" id="drivers" role="tabpanel" hidden>
+  <div class="prose"><h2>What moves the needle</h2>
+    <p class="muted">Share of the model's decisions driven by each group of signals. Past behaviour and timing lead, exactly as published studies find.</p></div>
+  <div class="grid g2">
+    <div class="card"><h3>Signal groups by importance</h3><div class="chart tall"><canvas id="cImp"></canvas></div></div>
+    <div class="card"><h3>Is it fair across groups?</h3><div class="cap">Predicted vs actual attendance on test months. Close numbers mean no group is systematically misjudged.</div>
+      <div class="scroll max" style="max-height:330px"><table id="tFair"></table></div></div>
+  </div>
+</section>
+
+<section class="panel" id="learning" role="tabpanel" hidden>
+  <div class="prose"><h2>A model that keeps learning</h2>
+    <p class="muted">In January 2026 the hospital opened a new clinic in Sector 82 where patients skip more often. A frozen model keeps assuming they behave like everyone else. The monthly-retrained model notices within weeks.</p></div>
+  <div class="grid g2">
+    <div class="card"><h3>Error each month (log loss, lower is better)</h3><div class="chart"><canvas id="cLearn"></canvas></div></div>
+    <div class="card"><h3>Sector 82 clinic: predicted vs actual attendance</h3><div class="chart"><canvas id="cS82"></canvas></div></div>
+  </div>
+  <div class="card"><h3>How the loop runs in production</h3>
+    <div class="flow"><span class="n">Appointment booked</span><span class="a">→</span><span class="n">Scored live, logged in prediction_log</span><span class="a">→</span><span class="n">Reminders, AI call, replies update the score</span><span class="a">→</span><span class="n">Outcome recorded via /outcomes</span><span class="a">→</span><span class="n">Monthly: challenger vs champion</span><span class="a">→</span><span class="n">Promote only if better and fair</span></div>
+  </div>
+</section>
+
+<section class="panel" id="data" role="tabpanel" hidden>
+  <div class="prose"><h2>Data blueprint: 15 tables</h2>
+    <p class="muted">The structure to collect in the real hospital. Every row carries a timestamp so the model can rebuild what was known at any moment. Full SQL is in <span class="mono">schema/schema.sql</span>.</p></div>
+  <div class="grid" id="tables"></div>
+</section>
+
+<section class="panel" id="golive" role="tabpanel" hidden>
+  <div class="prose"><h2>From synthetic to real</h2>
+    <p class="muted">This build runs on a simulated hospital. The pipeline, tests, API and learning loop are ready; the real numbers arrive with real data.</p></div>
+  <ol class="plan">
+    <li><b>Weeks 1 to 3: connect data.</b> Map HIS, EMR, call-centre, WhatsApp bot and AI-call logs to the 15 tables. Minimum to start: appointments, outcomes and reminder logs for 12+ months.</li>
+    <li><b>Week 4: first real model.</b> Run the leakage test, then train. Expect different numbers from this report.</li>
+    <li><b>Weeks 5 to 10: shadow mode.</b> Score every booking, take no action, compare predictions with what happens.</li>
+    <li><b>Week 11 onward: act.</b> Day-before call list for HIGH risk, extra WhatsApp for MEDIUM, overbooking advice per session. Keep 5% of patients on standard reminders as a control group so the real effect can be measured.</li>
+    <li><b>Every month: retrain.</b> Champion vs challenger with drift and fairness checks, fully logged.</li>
+  </ol>
+  <div class="note"><p>Use the score to decide who gets extra help and how many extra patients to book. Never use it to refuse or delay care for a patient.</p></div>
+</section>
+</div>
+
+<script id="report-data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById("report-data").textContent);
+const R = D.R, IT = R.iterations;
+const byName = n => IT.find(r => r.name.startsWith(n));
+const pct = (x, d=0) => (x*100).toFixed(d) + '%';
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const fin = byName('11_').metrics, ceil = byName('14_'), bs = fin.by_snapshot;
+const H = {at_booking:'At booking', t_minus_72h:'3 days before', t_minus_20h:'Day before (20h)', t_minus_2h:'2 hours before'};
+
+document.getElementById('lede').textContent =
+  `Predicts, for every booked slot, the chance the patient comes on time, comes late, skips, cancels late, cancels or reschedules, and updates it live as reminders and AI calls get answered. Built and tested on ${Number(R.outcome_mix ? 267704 : 0).toLocaleString('en-IN')} simulated appointments.`;
+
+const stats = [
+  [pct(bs.t_minus_2h.attend_acc,1), `accuracy 2 hours before the visit (lazy guess: ${pct(bs.t_minus_2h.majority_acc,1)})`],
+  [pct(bs.at_booking.attend_acc,1), `accuracy at booking (lazy guess: ${pct(bs.at_booking.majority_acc,1)})`],
+  [fin.attend_auc.toFixed(3), 'ranking skill (AUC), 1.0 = perfect, 0.5 = coin toss'],
+  [pct(ceil.metrics.share_of_achievable), 'of the best possible skill on this data (ceiling test)'],
+  [pct(R.targeting.top_20pct.share_of_wasted_caught), 'of empty slots found by calling the riskiest 20%'],
+];
+document.getElementById('stats').innerHTML = stats.map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+document.getElementById('honest').innerHTML =
+  `<b>About the 90% target.</b> Most patients come, so "everyone shows up" is already ${pct(bs.at_booking.majority_acc)} to ${pct(bs.t_minus_2h.majority_acc)} accurate while catching nobody. That is why the model is judged on ranking skill and honest probabilities. The ceiling test settles it: even a model that knew every patient's hidden character reached only ${pct(ceil.metrics.attend_acc_best,1)} accuracy overall (AUC ${ceil.metrics.attend_auc.toFixed(3)}), because daily life (a sick child, a traffic jam, rain) is random. Ours reaches ${pct(ceil.metrics.share_of_achievable)} of that ceiling. On real data with longer patient histories the numbers can be higher; they will be measured, not promised.`;
+
+let charts = {};
+function baseOpts(extra={}) {
+  const ink = css('--muted'), line = css('--line');
+  return Object.assign({responsive:true, maintainAspectRatio:false, animation:false,
+    plugins:{legend:{labels:{color:ink, boxWidth:12, font:{family:'Public Sans'}}}, tooltip:{}},
+    scales:{x:{ticks:{color:ink}, grid:{color:line}}, y:{ticks:{color:ink}, grid:{color:line}}}}, extra);
+}
+function draw() {
+  Object.values(charts).forEach(c => c.destroy()); charts = {};
+  const acc = css('--accent'), sun = css('--saffron'), mut = css('--muted'), line = css('--line'), hi = css('--high'), lo = css('--low');
+  const ks = Object.keys(H).filter(k => bs[k]);
+  const o1 = baseOpts(); o1.scales.y = {min:0.6, max:1, ticks:{color:mut, callback:v=>pct(v)}, grid:{color:line}, title:{display:true,text:'Accuracy',color:mut}};
+  o1.scales.y2 = {position:'right', min:0.6, max:0.9, ticks:{color:mut}, grid:{display:false}, title:{display:true,text:'AUC',color:mut}};
+  charts.h = new Chart(document.getElementById('cHorizon'), {data:{labels:ks.map(k=>H[k]), datasets:[
+    {type:'bar', label:'Lazy guess', data:ks.map(k=>bs[k].majority_acc), backgroundColor:line},
+    {type:'bar', label:'Model', data:ks.map(k=>bs[k].attend_acc), backgroundColor:acc},
+    {type:'line', label:'AUC', data:ks.map(k=>bs[k].attend_auc), yAxisID:'y2', borderColor:sun, backgroundColor:sun, pointRadius:5, showLine:false}]}, options:o1});
+  const cal = R.calibration.find(c => c.snapshot==='t_minus_20h').bins;
+  const mx = Math.min(1, Math.max(...cal.map(b=>Math.max(b.pred,b.actual)))*1.1);
+  const o2 = baseOpts(); o2.scales.x = {type:'linear', min:0, max:mx, title:{display:true,text:'Predicted chance slot goes empty',color:mut}, ticks:{color:mut,callback:v=>pct(v)}, grid:{color:line}};
+  o2.scales.y = {min:0, max:mx, title:{display:true,text:'Actually empty',color:mut}, ticks:{color:mut,callback:v=>pct(v)}, grid:{color:line}};
+  charts.c = new Chart(document.getElementById('cCal'), {type:'scatter', data:{datasets:[
+    {label:'Perfect', type:'line', data:[{x:0,y:0},{x:mx,y:mx}], borderColor:mut, borderDash:[5,5], pointRadius:0},
+    {label:'Model (day before)', data:cal.map(b=>({x:b.pred,y:b.actual})), backgroundColor:acc, pointRadius:6}]}, options:o2});
+  const T = R.targeting, tk = ['top_10pct','top_20pct','top_30pct'];
+  const o3 = baseOpts(); o3.scales.y = {min:0, max:0.8, ticks:{color:mut,callback:v=>pct(v)}, grid:{color:line}};
+  charts.t = new Chart(document.getElementById('cTarget'), {type:'bar', data:{labels:['Call riskiest 10%','Riskiest 20%','Riskiest 30%'], datasets:[
+    {label:'Random calls', data:tk.map(k=>T[k].random_list_catch), backgroundColor:line},
+    {label:'Model-ranked calls', data:tk.map(k=>T[k].share_of_wasted_caught), backgroundColor:acc}]}, options:o3});
+  // journey
+  const js = IT.filter(r => r.metrics && r.metrics.attend_auc && !r.name.startsWith('14') && !r.name.startsWith('13b'));
+  const o4 = baseOpts(); o4.scales.y = {min:0.45, max:0.85, ticks:{color:mut}, grid:{color:line}};
+  charts.j = new Chart(document.getElementById('cJourney'), {data:{labels:js.map(r=>r.name.slice(0,2)), datasets:[
+    {type:'line', label:'Test AUC', data:js.map(r=>r.metrics.attend_auc), borderColor:acc, backgroundColor:acc, pointRadius:4},
+    {type:'line', label:'Ceiling', data:js.map(()=>ceil.metrics.attend_auc), borderColor:sun, borderDash:[6,4], pointRadius:0}]}, options:o4});
+  // importance
+  const ig = Object.entries(R.importance_groups).slice(0,14);
+  const o5 = baseOpts({indexAxis:'y'}); o5.plugins.legend = {display:false};
+  o5.scales.x = {ticks:{color:mut,callback:v=>pct(v)}, grid:{color:line}}; o5.scales.y = {ticks:{color:css('--ink')}, grid:{display:false}};
+  charts.i = new Chart(document.getElementById('cImp'), {type:'bar', data:{labels:ig.map(e=>e[0]), datasets:[{data:ig.map(e=>e[1]), backgroundColor:acc}]}, options:o5});
+  // self learning
+  if (R.selflearn) {
+    const months = [...new Set(R.selflearn.map(r=>r.month))];
+    const g = (m, k) => months.map(mm => (R.selflearn.find(r=>r.month===mm && r.model===m)||{})[k]);
+    const o6 = baseOpts(); o6.scales.y.ticks = {color:mut};
+    charts.l = new Chart(document.getElementById('cLearn'), {type:'line', data:{labels:months, datasets:[
+      {label:'Frozen model', data:g('static','logloss'), borderColor:mut, backgroundColor:mut, borderDash:[5,4]},
+      {label:'Retrained monthly', data:g('learning','logloss'), borderColor:acc, backgroundColor:acc}]}, options:o6});
+    const o7 = baseOpts(); o7.scales.y = {min:0.6, max:0.9, ticks:{color:mut,callback:v=>pct(v)}, grid:{color:line}};
+    charts.s = new Chart(document.getElementById('cS82'), {type:'line', data:{labels:months, datasets:[
+      {label:'Actual', data:g('learning','s82_actual_attend'), borderColor:css('--ink'), backgroundColor:css('--ink'), borderWidth:3},
+      {label:'Frozen model', data:g('static','s82_predicted_attend'), borderColor:mut, backgroundColor:mut, borderDash:[5,4]},
+      {label:'Retrained monthly', data:g('learning','s82_predicted_attend'), borderColor:acc, backgroundColor:acc}]}, options:o7});
+  }
+}
+
+// overbooking table
+const O = R.overbooking;
+document.getElementById('tOver').innerHTML = `<tr><th>Rule</th><th class="num">Empty slots filled</th><th class="num">Patients over capacity</th></tr>
+<tr><td>Model advice per session</td><td class="num">${O.model_recovered_slots.toLocaleString('en-IN')}</td><td class="num">${O.model_overflow_patients.toLocaleString('en-IN')}</td></tr>
+<tr><td>Model advice, bolder (30% risk)</td><td class="num">${O.model30_recovered_slots.toLocaleString('en-IN')}</td><td class="num">${O.model30_overflow_patients.toLocaleString('en-IN')}</td></tr>
+<tr><td>Flat rule (average no-show rate)</td><td class="num">${O.flat_rule_recovered.toLocaleString('en-IN')}</td><td class="num">${O.flat_rule_overflow.toLocaleString('en-IN')}</td></tr>`;
+document.getElementById('overNote').textContent = `${O.sessions.toLocaleString('en-IN')} sessions. Error in predicting each session's empty slots: ${O.session_empty_mae_model.toFixed(2)} slots (flat average: ${O.session_empty_mae_naive.toFixed(2)}). At a median fee of Rs ${Math.round(O.median_fee_inr).toLocaleString('en-IN')}, each filled slot is revenue that was otherwise lost.`;
+
+// journey steps
+const fmt = m => {
+  if (!m) return '';
+  const pick = [['attend_auc','AUC'],['attend_acc_best','acc'],['noshow_auc','no-show AUC'],['multi_logloss','log loss'],['attend_ece','calib. error'],['mae_model','late MAE min'],['p90_coverage','p90 cover'],['share_of_achievable','of ceiling']];
+  return pick.filter(([k])=>typeof m[k]==='number').map(([k,l])=>`<span>${l} ${k==='share_of_achievable'?pct(m[k]):m[k].toFixed(k.includes('mae')?1:4)}</span>`).join('');
+};
+document.getElementById('steps').innerHTML = IT.map(r => {
+  const fail = /FAILED|memoris|clock/i.test(r.what + r.verdict);
+  return `<div class="step${fail?' fail':''}"><div class="k">Cycle ${esc(r.name.split('_')[0])}</div>
+  <h3>${esc(r.name.split('_').slice(1).join(' ').replace(/^./,c=>c.toUpperCase()))}</h3>
+  <p class="v">${esc(r.what)}</p><p class="why"><b>Why:</b> ${esc(r.why)}</p>
+  <div class="mets">${fmt(r.metrics)}</div><p class="v"><b>Decision:</b> ${esc(r.verdict)}</p></div>`;
+}).join('');
+
+// day sheet
+const DS = D.day;
+document.getElementById('dsTitle').textContent = `Day sheet for ${new Date(DS.date).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`;
+document.getElementById('dsSub').textContent = `Sample from the live API, scored at ${DS.as_of.slice(11,16)} the evening before. ${DS.appts.length} active appointments. This is simulated data.`;
+const sess = [...DS.sessions].sort((a,b)=>b.expected_empty_slots-a.expected_empty_slots).slice(0,10);
+document.getElementById('tSess').innerHTML = `<tr><th>Session</th><th class="num">Booked</th><th class="num">Expected to come</th><th class="num">Expected empty</th><th class="num">Safe extra bookings</th></tr>` +
+  sess.map(s=>`<tr><td class="mono">${esc(s.session)}</td><td class="num">${s.booked}</td><td class="num">${s.expected_shows}</td><td class="num">${s.expected_empty_slots}</td><td class="num"><b>${s.safe_extra_bookings}</b></td></tr>`).join('');
+let filt = 'ALL';
+function renderAppts() {
+  const q = document.getElementById('q').value.toLowerCase();
+  const rows = DS.appts.filter(a => (filt==='ALL'||a.risk_tier===filt) && (!q || [a.appointment_id,a.doctor_id,a.service_id].join(' ').toLowerCase().includes(q)));
+  document.getElementById('count').textContent = `${rows.length} shown`;
+  document.getElementById('tAppts').innerHTML = `<tr><th>Time</th><th>Appointment</th><th>Risk</th><th class="num">Will come</th><th class="num">Slot empty</th><th>Why</th><th>Do this</th></tr>` +
+    rows.map(a => `<tr><td class="mono">${esc(String(a.scheduled_start).slice(11,16))}</td>
+    <td><div class="mono">${esc(a.appointment_id)}</div><div class="muted" style="font-size:12px">${esc(a.doctor_id||a.service_id)}</div></td>
+    <td><span class="pill ${a.risk_tier}">${a.risk_tier}</span></td>
+    <td class="num">${pct(a.p_show)}</td>
+    <td class="num">${pct(a.p_slot_wasted)}<div class="bar"><i style="width:${Math.min(100,a.p_slot_wasted*100)}%"></i></div></td>
+    <td><div class="reasons">${(a.raises_risk||[]).map(r=>`<span class="up">${esc(r.detail)}</span>`).join('')}${(a.lowers_risk||[]).slice(0,1).map(r=>`<span class="down">${esc(r.detail)}</span>`).join('')}</div></td>
+    <td style="font-size:12.5px;max-width:260px">${esc(a.recommended_action)}</td></tr>`).join('');
+}
+document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+  filt = b.dataset.f; document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c===b)); renderAppts(); }));
+document.getElementById('q').addEventListener('input', renderAppts);
+renderAppts();
+
+// fairness
+const FN = {gender:'Gender', age_band:'Age', payer_type:'Payer', is_out_of_town:'Out of town', preferred_language:'Language'};
+document.getElementById('tFair').innerHTML = `<tr><th>Group</th><th class="num">Appointments</th><th class="num">Actual</th><th class="num">Predicted</th><th class="num">AUC</th></tr>` +
+  Object.entries(R.fairness).map(([g,rows]) => rows.map((r,i)=>`<tr><td>${i?'':'<b>'+FN[g]+'</b> '}${esc(r.group)}</td><td class="num">${r.n.toLocaleString('en-IN')}</td><td class="num">${pct(r.actual_attend,1)}</td><td class="num">${pct(r.predicted_attend,1)}</td><td class="num">${r.auc.toFixed(3)}</td></tr>`).join('')).join('');
+
+// data blueprint
+const byT = {}; D.dd.forEach(r => (byT[r.table] = byT[r.table] || []).push(r));
+document.getElementById('tables').innerHTML = Object.entries(byT).map(([t, cols], i) => `<details class="tbl"${i===3?' open':''}><summary><span class="mono">${esc(t)}</span><small>${cols.length} columns · known ${esc(cols[0].when_it_is_known)}</small></summary>
+  <div class="scroll"><table><tr><th>Column</th><th>Type</th><th>Meaning</th></tr>${cols.map(c=>`<tr><td class="mono">${esc(c.column)}</td><td class="mono muted">${esc(c.type)}</td><td>${esc(c.description)}</td></tr>`).join('')}</table></div></details>`).join('');
+
+// tabs
+const tabs = [...document.querySelectorAll('nav.tabs button')];
+function show(id) {
+  tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.tab===id));
+  document.querySelectorAll('section.panel').forEach(s => s.hidden = s.id!==id);
+  if (window.Chart) draw();
+  try { localStorage.setItem('tab', id); } catch(e) {}
+}
+tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+let start = location.hash.slice(1);
+if (!tabs.some(b=>b.dataset.tab===start)) { try { start = localStorage.getItem('tab') || 'overview'; } catch(e) { start = 'overview'; } }
+if (!tabs.some(b=>b.dataset.tab===start)) start = 'overview';
+show(start);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => window.Chart && draw());
+new MutationObserver(() => window.Chart && draw()).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+</script>
